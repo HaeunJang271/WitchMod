@@ -2,6 +2,7 @@ package net.haeun.witchward.registry;
 
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.item.BroomItem;
+import net.haeun.witchward.item.EclipseCoreItem;
 import net.haeun.witchward.item.ElementShardItem;
 import net.haeun.witchward.item.ElementType;
 import net.haeun.witchward.item.FamiliarContractItem;
@@ -51,6 +52,7 @@ public final class ModItems {
 			"witch_cloak",
 			new WitchArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Settings(), "tooltip.witch_ward.witch_cloak")
 	);
+	public static final Item ECLIPSE_CORE = register("eclipse_core", new EclipseCoreItem(new Item.Settings().maxCount(16)));
 	public static final Item WITCH_BOOTS = register(
 			"witch_boots",
 			new WitchArmorItem(ArmorItem.Type.BOOTS, new Item.Settings(), "tooltip.witch_ward.witch_boots")

@@ -1,0 +1,14 @@
+{
+  "parent": "witch_ward:night_gather",
+  "display": {
+    "icon": { "item": "witch_ward:witch_broom" },
+    "title": { "translate": "advancement.witch_ward.broom_ride.title" },
+    "description": { "translate": "advancement.witch_ward.broom_ride.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "granted": { "trigger": "minecraft:impossible" }
+  }
+}

@@ -1,7 +1,9 @@
 package net.haeun.witchward.event;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.anomaly.AnomalyBossDrops;
 import net.haeun.witchward.anomaly.AnomalyManager;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.haeun.witchward.command.WitchWardCommands;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -72,5 +74,15 @@ public final class AnomalyEvents {
 	@SubscribeEvent
 	public void onRegisterCommands(RegisterCommandsEvent event) {
 		WitchWardCommands.register(event);
+	}
+
+	/**
+	 * 균열 수호자가 죽으면 일식의 핵을 떨어뜨립니다.
+	 *
+	 * @param event 사망 이벤트
+	 */
+	@SubscribeEvent
+	public void onLivingDeath(LivingDeathEvent event) {
+		AnomalyBossDrops.onDeath(event.getEntity());
 	}
 }

@@ -2,6 +2,7 @@ package net.haeun.witchward.registry;
 
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.item.BroomItem;
+import net.haeun.witchward.item.EclipseCoreItem;
 import net.haeun.witchward.item.ElementShardItem;
 import net.haeun.witchward.item.ElementType;
 import net.haeun.witchward.item.FamiliarContractItem;
@@ -46,6 +47,7 @@ public final class ModItems {
 	public static Item WITCH_HAT;
 	public static Item WITCH_CLOAK;
 	public static Item WITCH_BOOTS;
+	public static Item ECLIPSE_CORE;
 
 	private ModItems() {
 	}
@@ -77,6 +79,7 @@ public final class ModItems {
 			WITCH_HAT = register(helper, "witch_hat", new WitchArmorItem(ArmorItem.Type.HELMET, new Item.Properties(), "tooltip.witch_ward.witch_hat"));
 			WITCH_CLOAK = register(helper, "witch_cloak", new WitchArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties(), "tooltip.witch_ward.witch_cloak"));
 			WITCH_BOOTS = register(helper, "witch_boots", new WitchArmorItem(ArmorItem.Type.BOOTS, new Item.Properties(), "tooltip.witch_ward.witch_boots"));
+			ECLIPSE_CORE = register(helper, "eclipse_core", new EclipseCoreItem(new Item.Properties().stacksTo(16)));
 			ModBlocks.registerBlockItems(helper);
 			WitchWardMod.LOGGER.info("Registered Witch Ward items");
 		});

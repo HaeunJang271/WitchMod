@@ -79,7 +79,22 @@ public final class AnomalySpawner {
 			result.add(mob.getUUID(), spawnPos);
 			WitchWardMod.LOGGER.info("Spawned anomaly mob {} at {}", mob.getType(), spawnPos);
 		}
+		if (wave >= AnomalyConstants.WAVE_COUNT) {
+			spawnBoss(world, anchors.get(0), random, result);
+		}
 		return result;
+	}
+
+	private void spawnBoss(ServerLevel world, BlockPos anchor, RandomSource random, AnomalySpawnResult result) {
+		BlockPos spawnPos = findSpawnPos(world, anchor, random);
+		if (spawnPos == null) {
+			WitchWardMod.LOGGER.warn("Could not find rift guardian spawn position around {}", anchor);
+			return;
+		}
+		var boss = AnomalyBoss.spawn(world, spawnPos);
+		if (boss != null) {
+			result.add(boss.getUUID(), spawnPos);
+		}
 	}
 
 	private BlockPos findSpawnPos(ServerLevel world, BlockPos anchor, RandomSource random) {

@@ -3,11 +3,14 @@ package net.haeun.witchward.entity;
 import org.jetbrains.annotations.Nullable;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.advancement.WitchAdvancements;
+import net.haeun.witchward.config.WitchWardConfig;
 import net.haeun.witchward.broom.BroomFlight;
 import net.haeun.witchward.broom.BroomFuel;
 import net.haeun.witchward.gear.WitchGearEffects;
 import net.haeun.witchward.mixin.LivingEntityJumpAccessor;
 import net.haeun.witchward.registry.ModItems;
+import net.haeun.witchward.vfx.WitchVfx;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -22,6 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -94,6 +98,9 @@ public class BroomEntity extends Entity {
 		if (!this.isVehicle() && !player.isShiftKeyDown()) {
 			if (!this.level().isClientSide) {
 				player.startRiding(this);
+				if (player instanceof ServerPlayer serverPlayer) {
+					WitchAdvancements.grant(serverPlayer, "broom_ride");
+				}
 			}
 			return InteractionResult.sidedSuccess(this.level().isClientSide);
 		}
@@ -127,6 +134,7 @@ public class BroomEntity extends Entity {
 		this.move(MoverType.SELF, this.getDeltaMovement());
 		clearFallDistance();
 		spawnTrailParticles();
+		WitchVfx.playBroomTick(this.level(), this);
 	}
 
 	@Nullable
@@ -216,13 +224,16 @@ public class BroomEntity extends Entity {
 			return InteractionResult.CONSUME;
 		}
 		boolean moonDew = stack.is(ModItems.MOON_DEW);
-		setFuel(BroomFuel.recharge(getFuel(), moonDew ? BroomFuel.MOON_DEW_RECHARGE : BroomFuel.RECHARGE));
+		setFuel(BroomFuel.recharge(getFuel(), moonDew ? BroomFuel.MOON_DEW_RECHARGE : WitchWardConfig.get().broomFuelPerShard));
 		if (!player.getAbilities().instabuild) {
 			stack.shrink(1);
 		}
-		if (moonDew && this.level() instanceof ServerLevel serverWorld) {
-			serverWorld.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.4D, getZ(), 16, 0.35D, 0.25D, 0.35D, 0.02D);
-			serverWorld.sendParticles(ParticleTypes.WITCH, getX(), getY() + 0.4D, getZ(), 10, 0.3D, 0.2D, 0.3D, 0.01D);
+		if (this.level() instanceof ServerLevel serverWorld) {
+			WitchVfx.playBroomBoost(serverWorld, this);
+			if (moonDew) {
+				serverWorld.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.4D, getZ(), 16, 0.35D, 0.25D, 0.35D, 0.02D);
+				serverWorld.sendParticles(ParticleTypes.WITCH, getX(), getY() + 0.4D, getZ(), 10, 0.3D, 0.2D, 0.3D, 0.01D);
+			}
 		}
 		player.displayClientMessage(Component.translatable("message.witch_ward.broom.fuel", getFuel()), true);
 		WitchWardMod.LOGGER.info("Recharged broom fuel to {}", getFuel());

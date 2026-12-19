@@ -1,0 +1,14 @@
+{
+  "parent": "witch_ward:first_rune",
+  "display": {
+    "icon": { "item": "witch_ward:tarot_deck" },
+    "title": { "translate": "advancement.witch_ward.first_tarot.title" },
+    "description": { "translate": "advancement.witch_ward.first_tarot.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "granted": { "trigger": "minecraft:impossible" }
+  }
+}

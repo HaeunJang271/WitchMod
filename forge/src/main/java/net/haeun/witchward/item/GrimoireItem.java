@@ -1,12 +1,19 @@
 package net.haeun.witchward.item;
 
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.world.item.Item;
 import net.haeun.witchward.grimoire.GrimoireProgress;
+import net.haeun.witchward.vfx.WitchVfx;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
@@ -33,6 +40,7 @@ public class GrimoireItem extends Item {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
 		ItemStack stack = user.getItemInHand(hand);
+		WitchVfx.playGrimoireOpen(user);
 		if (world.isClientSide) {
 			return InteractionResultHolder.success(stack);
 		}
@@ -41,5 +49,18 @@ public class GrimoireItem extends Item {
 		}
 		GrimoireProgress.open(player);
 		return InteractionResultHolder.success(stack);
+	}
+
+	/**
+	 * 그리모어 툴팁을 추가합니다.
+	 *
+	 * @param stack 아이템
+	 * @param world 월드
+	 * @param tooltip 툴팁
+	 * @param context 문맥
+	 */
+	@Override
+	public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag context) {
+		WitchItemTooltips.addPair(tooltip, "grimoire");
 	}
 }

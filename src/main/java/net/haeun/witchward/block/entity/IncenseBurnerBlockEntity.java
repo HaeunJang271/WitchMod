@@ -5,6 +5,7 @@ import net.haeun.witchward.anomaly.AnomalyMobTags;
 import net.haeun.witchward.brew.IncenseRules;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModItems;
+import net.haeun.witchward.vfx.WitchVfx;
 import net.haeun.witchward.ward.WardProtection;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -128,6 +129,7 @@ public class IncenseBurnerBlockEntity extends BlockEntity {
 					0.1D,
 					0.01D
 			);
+			WitchVfx.playIncenseSmoke(serverWorld, pos);
 		}
 		if (world.getTime() % IncenseRules.EFFECT_INTERVAL_TICKS == 0L) {
 			burner.applyAura(serverWorld);

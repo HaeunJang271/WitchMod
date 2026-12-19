@@ -1,12 +1,18 @@
 package net.haeun.witchward.item;
 
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 import net.haeun.witchward.night.NightRules;
 import net.haeun.witchward.nyx.NyxBlessing;
+import net.minecraft.client.item.TooltipContext;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
@@ -49,5 +55,18 @@ public class NyxCharmItem extends Item {
 		}
 		player.getItemCooldownManager().set(this, NightRules.NYX_COOLDOWN_TICKS);
 		return TypedActionResult.success(stack);
+	}
+
+	/**
+	 * 닉스 부적 툴팁을 추가합니다.
+	 *
+	 * @param stack 아이템
+	 * @param world 월드
+	 * @param tooltip 툴팁
+	 * @param context 문맥
+	 */
+	@Override
+	public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
+		WitchItemTooltips.addPairWithWarn(tooltip, "nyx_charm");
 	}
 }

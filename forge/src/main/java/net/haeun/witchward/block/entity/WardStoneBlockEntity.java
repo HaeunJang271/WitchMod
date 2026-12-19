@@ -4,6 +4,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.joml.Vector3f;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.advancement.WitchAdvancements;
+import net.haeun.witchward.config.WitchWardConfig;
 import net.haeun.witchward.gear.WitchGearEffects;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModItems;
@@ -11,12 +13,14 @@ import net.haeun.witchward.ward.WardBoundaryDisplay;
 import net.haeun.witchward.ward.WardConstants;
 import net.haeun.witchward.ward.WardEnergy;
 import net.haeun.witchward.ward.WardProtection;
+import net.haeun.witchward.vfx.WitchVfx;
 import net.haeun.witchward.ward.WardStoneTracker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -133,6 +137,28 @@ public class WardStoneBlockEntity extends BlockEntity {
 	}
 
 	/**
+	 * 일식의 핵으로 결계석을 가득 채웁니다.
+	 *
+	 * @param player 플레이어
+	 * @param hand 사용한 손
+	 * @return 충전에 성공하면 true
+	 */
+	public boolean tryEclipseCharge(Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (!stack.is(ModItems.ECLIPSE_CORE)) {
+			return false;
+		}
+		if (level == null || level.isClientSide) {
+			return true;
+		}
+		if (energy >= WardConstants.MAX_ENERGY) {
+			showStatus(player);
+			return true;
+		}
+		return applyCharge(player, stack, WardConstants.MAX_ENERGY);
+	}
+
+	/**
 	 * 결계 오일로 결계석을 충전합니다.
 	 *
 	 * @param player 플레이어
@@ -169,7 +195,7 @@ public class WardStoneBlockEntity extends BlockEntity {
 			return;
 		}
 		player.displayClientMessage(
-				Component.translatable("message.witch_ward.ward_stone.status", energy, WardConstants.PROTECTION_RADIUS),
+				Component.translatable("message.witch_ward.ward_stone.status", energy, WardConstants.protectionRadius()),
 				true
 		);
 		if (level instanceof ServerLevel serverWorld) {
@@ -214,7 +240,7 @@ public class WardStoneBlockEntity extends BlockEntity {
 			applyResistance(serverWorld);
 		}
 		if (time % WardConstants.ENERGY_DRAIN_INTERVAL_TICKS == 0L) {
-			setEnergy(WardEnergy.drainOne(energy));
+			setEnergy(WardEnergy.drain(energy, WitchWardConfig.get().wardDrainPer5Min));
 		}
 	}
 
@@ -227,7 +253,7 @@ public class WardStoneBlockEntity extends BlockEntity {
 					player.getX(),
 					player.getY(),
 					player.getZ(),
-					WardConstants.PROTECTION_RADIUS
+					WardConstants.protectionRadius()
 			)) {
 				player.addEffect(new MobEffectInstance(
 						MobEffects.DAMAGE_RESISTANCE,
@@ -248,6 +274,12 @@ public class WardStoneBlockEntity extends BlockEntity {
 		int gain = nextEnergy - energy;
 		setEnergy(WardEnergy.add(energy, WitchGearEffects.boostWardCharge(level, worldPosition, gain)));
 		playChargeEffects();
+		if (level instanceof ServerLevel serverWorld) {
+			WitchVfx.playWardCharge(serverWorld, worldPosition, energy);
+		}
+		if (energy >= WardConstants.MAX_ENERGY && player instanceof ServerPlayer serverPlayer) {
+			WitchAdvancements.grant(serverPlayer, "ward_full");
+		}
 		WitchWardMod.LOGGER.debug("Charged ward stone at {} to {}", worldPosition, energy);
 		return true;
 	}

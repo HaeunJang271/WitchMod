@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -135,5 +137,21 @@ public class ChalkCircleBlock extends Block {
 			return InteractionResult.PASS;
 		}
 		return CoopRitualManager.tryStart(serverWorld, pos, serverPlayer) ? InteractionResult.CONSUME : InteractionResult.CONSUME;
+	}
+
+	@Override
+	public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
+		if (random.nextInt(5) != 0) {
+			return;
+		}
+		world.addParticle(
+				ParticleTypes.ENCHANT,
+				pos.getX() + random.nextDouble(),
+				pos.getY() + 0.12D,
+				pos.getZ() + random.nextDouble(),
+				0.0D,
+				0.03D,
+				0.0D
+		);
 	}
 }

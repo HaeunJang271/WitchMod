@@ -16,6 +16,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
@@ -135,5 +137,21 @@ public class ChalkCircleBlock extends Block {
 			return ActionResult.PASS;
 		}
 		return CoopRitualManager.tryStart(serverWorld, pos, serverPlayer) ? ActionResult.CONSUME : ActionResult.CONSUME;
+	}
+
+	@Override
+	public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
+		if (random.nextInt(5) != 0) {
+			return;
+		}
+		world.addParticle(
+				ParticleTypes.ENCHANT,
+				pos.getX() + random.nextDouble(),
+				pos.getY() + 0.12D,
+				pos.getZ() + random.nextDouble(),
+				0.0D,
+				0.03D,
+				0.0D
+		);
 	}
 }

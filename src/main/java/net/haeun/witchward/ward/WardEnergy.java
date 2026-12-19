@@ -52,7 +52,18 @@ public final class WardEnergy {
 	 * @return 0 미만으로 내려가지 않는 새 에너지
 	 */
 	public static int drainOne(int current) {
-		return clamp(clamp(current) - 1);
+		return drain(current, 1);
+	}
+
+	/**
+	 * 지정한 양만큼 에너지를 소모합니다.
+	 *
+	 * @param current 현재 에너지
+	 * @param amount 소모량
+	 * @return 0 미만으로 내려가지 않는 새 에너지
+	 */
+	public static int drain(int current, int amount) {
+		return clamp(clamp(current) - Math.max(0, amount));
 	}
 
 	/**

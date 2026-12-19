@@ -52,6 +52,7 @@ public final class ModItemGroups {
 						entries.accept(ModItems.WITCH_HAT);
 						entries.accept(ModItems.WITCH_CLOAK);
 						entries.accept(ModItems.WITCH_BOOTS);
+						entries.accept(ModItems.ECLIPSE_CORE);
 					})
 					.build();
 			helper.register(WitchWardMod.id("main"), MAIN);

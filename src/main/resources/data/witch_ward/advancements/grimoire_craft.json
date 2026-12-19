@@ -1,0 +1,22 @@
+{
+  "parent": "witch_ward:first_tarot",
+  "display": {
+    "icon": { "item": "witch_ward:grimoire" },
+    "title": { "translate": "advancement.witch_ward.grimoire_craft.title" },
+    "description": { "translate": "advancement.witch_ward.grimoire_craft.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": { "recipe_id": "witch_ward:grimoire" }
+    },
+    "held": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["witch_ward:grimoire"] }] }
+    }
+  },
+  "requirements": [["crafted", "held"]]
+}

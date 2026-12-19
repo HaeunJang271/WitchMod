@@ -5,6 +5,8 @@ import java.util.Set;
 import java.util.UUID;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.advancement.WitchAdvancements;
+import net.haeun.witchward.config.WitchWardConfig;
 import net.haeun.witchward.moon.MoonPhaseHelper;
 import net.haeun.witchward.moon.MoonPhaseRules;
 import net.haeun.witchward.ward.WardStoneTracker;
@@ -72,12 +74,14 @@ public final class AnomalyManager {
 	 * 서버 틱마다 이변 상태를 진행합니다.
 	 */
 	public void tick() {
-		if (AnomalyRules.shouldStartNaturally(
+		WitchWardConfig config = WitchWardConfig.get();
+		if (config.anomalyEnabled && AnomalyRules.shouldStartNaturally(
 				world.getTime(),
 				world.getTimeOfDay(),
 				data.getLastStartedGameTime(),
 				data.getPhase() == AnomalyPhase.IDLE,
-				!world.getPlayers().isEmpty()
+				!world.getPlayers().isEmpty(),
+				config.anomalyCycleTicks()
 		)) {
 			startWarning();
 		}
@@ -253,6 +257,7 @@ public final class AnomalyManager {
 	private void completeEvent() {
 		bossBar.clear();
 		outcomes.rewardParticipants(world, data.getParticipantIds(), data.isGreater());
+		WitchAdvancements.grantParticipants(world, data.getParticipantIds(), "anomaly_clear");
 		announcer.announceVictory(world);
 		data.resetRuntime();
 		WitchWardMod.LOGGER.info("Anomaly cleared");

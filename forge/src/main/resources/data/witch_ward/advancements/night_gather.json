@@ -1,0 +1,16 @@
+{
+  "parent": "witch_ward:altar_placed",
+  "display": {
+    "icon": { "item": "witch_ward:night_herb" },
+    "title": { "translate": "advancement.witch_ward.night_gather.title" },
+    "description": { "translate": "advancement.witch_ward.night_gather.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "herb": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["witch_ward:night_herb"] }] } },
+    "dew": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["witch_ward:moon_dew"] }] } }
+  },
+  "requirements": [["herb"], ["dew"]]
+}

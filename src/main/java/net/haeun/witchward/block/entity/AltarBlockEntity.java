@@ -10,6 +10,7 @@ import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModItems;
 import net.haeun.witchward.ritual.AltarRitual;
 import net.haeun.witchward.ritual.AltarRitualRegistry;
+import net.haeun.witchward.vfx.WitchVfx;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -203,5 +204,6 @@ public class AltarBlockEntity extends BlockEntity {
 			serverWorld.spawnParticles(i % 2 == 0 ? PURPLE_DUST : GOLD_DUST, x, cy, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
 		}
 		serverWorld.playSound(null, pos, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.BLOCKS, 1.0F, 1.0F);
+		WitchVfx.playRitualComplete(serverWorld, pos);
 	}
 }

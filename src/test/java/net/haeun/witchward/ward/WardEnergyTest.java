@@ -39,6 +39,8 @@ class WardEnergyTest {
 	void drainStopsAtZero() {
 		assertEquals(0, WardEnergy.drainOne(0));
 		assertEquals(4, WardEnergy.drainOne(5));
+		assertEquals(2, WardEnergy.drain(5, 3));
+		assertEquals(0, WardEnergy.drain(2, 9));
 	}
 
 	@Test

@@ -77,6 +77,7 @@ public class MoonlightTeaItem extends Item {
 	 */
 	@Override
 	public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-		tooltip.add(Text.translatable("tooltip.witch_ward.moonlight_tea"));
+		WitchItemTooltips.addEffect(tooltip, "tooltip.witch_ward.moonlight_tea");
+		WitchItemTooltips.addUse(tooltip, "tooltip.witch_ward.moonlight_tea.use");
 	}
 }

@@ -67,6 +67,7 @@ public class FamiliarContractItem extends Item {
 	public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
 		FamiliarKind kind = FamiliarInventory.kindOf(stack);
 		String key = kind == FamiliarKind.OWL ? "familiar.witch_ward.owl" : "familiar.witch_ward.cat";
-		tooltip.add(Text.translatable("tooltip.witch_ward.familiar_contract", Text.translatable(key)));
+		WitchItemTooltips.addEffect(tooltip, "tooltip.witch_ward.familiar_contract", Text.translatable(key));
+		WitchItemTooltips.addUse(tooltip, "tooltip.witch_ward.familiar_contract.use");
 	}
 }

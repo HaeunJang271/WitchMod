@@ -3,6 +3,7 @@ package net.haeun.witchward;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.haeun.witchward.config.WitchWardConfigLoader;
 import net.haeun.witchward.event.AnomalyEvents;
 import net.haeun.witchward.event.GearEvents;
 import net.haeun.witchward.event.GrimoireEvents;
@@ -65,6 +66,7 @@ public final class WitchWardMod {
 
 	private void onCommonSetup(FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
+			WitchWardConfigLoader.load();
 			WitchWardNetwork.register();
 			AltarRitualRegistry.registerDefaults();
 			new WardEvents(WardStoneTracker.getInstance()).register();

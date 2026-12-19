@@ -100,7 +100,7 @@ public final class MoonPhaseRules {
 	 * @return 보정 수량
 	 */
 	public static int harvestCount(int amount, boolean fullMoonNight) {
-		return fullMoonNight ? amount * 2 : amount;
+		return fullMoonNight ? net.haeun.witchward.config.WitchWardConfig.get().scaleFullMoon(amount) : amount;
 	}
 
 	/**

@@ -1,0 +1,17 @@
+{
+  "parent": "witch_ward:broom_ride",
+  "display": {
+    "icon": { "item": "witch_ward:nyx_charm" },
+    "title": { "translate": "advancement.witch_ward.nyx_charm.title" },
+    "description": { "translate": "advancement.witch_ward.nyx_charm.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "held": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["witch_ward:nyx_charm"] }] }
+    }
+  }
+}

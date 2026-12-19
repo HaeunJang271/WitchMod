@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.fabricmc.api.ModInitializer;
+import net.haeun.witchward.config.WitchWardConfigLoader;
 import net.haeun.witchward.event.AnomalyEvents;
 import net.haeun.witchward.event.GearEvents;
 import net.haeun.witchward.event.GrimoireEvents;
@@ -43,6 +44,7 @@ public final class WitchWardMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Initializing Witch Ward");
+		WitchWardConfigLoader.load();
 		ModItems.register();
 		ModBlocks.register();
 		ModEntities.register();

@@ -7,6 +7,7 @@ import net.haeun.witchward.block.IncenseBurnerBlock;
 import net.haeun.witchward.block.ReadingTableBlock;
 import net.haeun.witchward.block.WardStoneBlock;
 import net.haeun.witchward.block.WitchCauldronBlock;
+import net.haeun.witchward.item.TooltipBlockItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -77,6 +78,16 @@ public final class ModBlocks {
 	}
 
 	private static void registerItem(RegisterEvent.RegisterHelper<Item> helper, String path, Block block) {
-		helper.register(WitchWardMod.id(path), new BlockItem(block, new Item.Properties()));
+		Item item = needsTooltip(path)
+				? new TooltipBlockItem(block, new Item.Properties(), path)
+				: new BlockItem(block, new Item.Properties());
+		helper.register(WitchWardMod.id(path), item);
+	}
+
+	private static boolean needsTooltip(String path) {
+		return "ward_stone".equals(path)
+				|| "altar".equals(path)
+				|| "witch_cauldron".equals(path)
+				|| "incense_burner".equals(path);
 	}
 }

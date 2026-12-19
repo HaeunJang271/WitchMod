@@ -68,7 +68,7 @@ public final class WardBoundaryDisplay {
 	private static void spawnRing(ServerLevel world, BlockPos pos) {
 		double centerX = pos.getX() + 0.5D;
 		double centerZ = pos.getZ() + 0.5D;
-		double radius = WardConstants.PROTECTION_RADIUS;
+		double radius = WardConstants.protectionRadius();
 		for (int i = 0; i < WardBoundary.SEGMENTS; i++) {
 			double x = WardBoundary.pointX(centerX, radius, i, WardBoundary.SEGMENTS);
 			double z = WardBoundary.pointZ(centerZ, radius, i, WardBoundary.SEGMENTS);

@@ -13,10 +13,12 @@ import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 
 /**
@@ -81,6 +83,12 @@ public class WardStoneBlock extends BlockWithEntity {
 			}
 			return wardStone.tryOilCharge(player, hand) ? ActionResult.CONSUME : ActionResult.PASS;
 		}
+		if (stack.isOf(ModItems.ECLIPSE_CORE)) {
+			if (world.isClient) {
+				return ActionResult.SUCCESS;
+			}
+			return wardStone.tryEclipseCharge(player, hand) ? ActionResult.CONSUME : ActionResult.PASS;
+		}
 
 		if (stack.isEmpty() && isInspectHand(player, hand)) {
 			if (world.isClient) {
@@ -91,6 +99,25 @@ public class WardStoneBlock extends BlockWithEntity {
 		}
 
 		return ActionResult.PASS;
+	}
+
+	@Override
+	public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
+		if (!(world.getBlockEntity(pos) instanceof WardStoneBlockEntity wardStone) || wardStone.getEnergy() <= 0) {
+			return;
+		}
+		if (random.nextInt(4) != 0) {
+			return;
+		}
+		world.addParticle(
+				ParticleTypes.ENCHANT,
+				pos.getX() + 0.5D + (random.nextDouble() - 0.5D) * 0.4D,
+				pos.getY() + 0.85D,
+				pos.getZ() + 0.5D + (random.nextDouble() - 0.5D) * 0.4D,
+				0.0D,
+				0.04D,
+				0.0D
+		);
 	}
 
 	private static boolean isInspectHand(PlayerEntity player, Hand hand) {

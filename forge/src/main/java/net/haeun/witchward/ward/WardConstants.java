@@ -19,4 +19,13 @@ public final class WardConstants {
 
 	private WardConstants() {
 	}
+
+	/**
+	 * 설정에 맞춰 보호 반경을 반환합니다.
+	 *
+	 * @return 8~64 반경
+	 */
+	public static int protectionRadius() {
+		return net.haeun.witchward.config.WitchWardConfig.get().wardRadius;
+	}
 }

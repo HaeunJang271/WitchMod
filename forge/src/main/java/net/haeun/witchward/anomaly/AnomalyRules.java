@@ -27,10 +27,23 @@ public final class AnomalyRules {
 	 * @return 주기가 되었으면 true
 	 */
 	public static boolean isCycleReady(long gameTime, long lastStartedGameTime) {
+		return isCycleReady(gameTime, lastStartedGameTime, AnomalyConstants.CYCLE_TICKS);
+	}
+
+	/**
+	 * 마지막 시작 이후 지정한 주기가 지났는지 확인합니다.
+	 *
+	 * @param gameTime 현재 게임 시간
+	 * @param lastStartedGameTime 마지막 이변 시작 시간, 없으면 음수
+	 * @param cycleTicks 주기 틱
+	 * @return 주기가 되었으면 true
+	 */
+	public static boolean isCycleReady(long gameTime, long lastStartedGameTime, long cycleTicks) {
+		long cycle = Math.max(24000L, cycleTicks);
 		if (lastStartedGameTime < 0L) {
-			return gameTime >= AnomalyConstants.CYCLE_TICKS;
+			return gameTime >= cycle;
 		}
-		return gameTime - lastStartedGameTime >= AnomalyConstants.CYCLE_TICKS;
+		return gameTime - lastStartedGameTime >= cycle;
 	}
 
 	/**
@@ -50,7 +63,29 @@ public final class AnomalyRules {
 			boolean idle,
 			boolean hasPlayers
 	) {
-		return idle && hasPlayers && isCycleReady(gameTime, lastStartedGameTime) && isWarningWindow(timeOfDay);
+		return shouldStartNaturally(gameTime, timeOfDay, lastStartedGameTime, idle, hasPlayers, AnomalyConstants.CYCLE_TICKS);
+	}
+
+	/**
+	 * 자연 발생 조건을 지정한 주기로 확인합니다.
+	 *
+	 * @param gameTime 게임 시간
+	 * @param timeOfDay 하루 시간
+	 * @param lastStartedGameTime 마지막 시작 시간
+	 * @param idle 현재 대기 상태인지
+	 * @param hasPlayers 오버월드에 플레이어가 있는지
+	 * @param cycleTicks 주기 틱
+	 * @return 예고를 시작해야 하면 true
+	 */
+	public static boolean shouldStartNaturally(
+			long gameTime,
+			long timeOfDay,
+			long lastStartedGameTime,
+			boolean idle,
+			boolean hasPlayers,
+			long cycleTicks
+	) {
+		return idle && hasPlayers && isCycleReady(gameTime, lastStartedGameTime, cycleTicks) && isWarningWindow(timeOfDay);
 	}
 
 	/**
@@ -106,9 +141,20 @@ public final class AnomalyRules {
 	 * @return 남은 틱, 이미 주기가 찼으면 0
 	 */
 	public static long ticksUntilNextCycle(long gameTime, long lastStartedGameTime) {
-		long readyAt = lastStartedGameTime < 0L
-				? AnomalyConstants.CYCLE_TICKS
-				: lastStartedGameTime + AnomalyConstants.CYCLE_TICKS;
+		return ticksUntilNextCycle(gameTime, lastStartedGameTime, AnomalyConstants.CYCLE_TICKS);
+	}
+
+	/**
+	 * 지정한 주기까지 남은 틱을 계산합니다.
+	 *
+	 * @param gameTime 현재 게임 시간
+	 * @param lastStartedGameTime 마지막 시작 시간, 없으면 음수
+	 * @param cycleTicks 주기 틱
+	 * @return 남은 틱, 이미 주기가 찼으면 0
+	 */
+	public static long ticksUntilNextCycle(long gameTime, long lastStartedGameTime, long cycleTicks) {
+		long cycle = Math.max(24000L, cycleTicks);
+		long readyAt = lastStartedGameTime < 0L ? cycle : lastStartedGameTime + cycle;
 		return Math.max(0L, readyAt - gameTime);
 	}
 

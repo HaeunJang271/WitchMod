@@ -1,9 +1,11 @@
 package net.haeun.witchward.event;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.anomaly.AnomalyBossDrops;
 import net.haeun.witchward.anomaly.AnomalyManager;
 import net.haeun.witchward.command.WitchWardCommands;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -27,6 +29,7 @@ public final class AnomalyEvents {
 			ServerPlayerEntity player = handler.getPlayer();
 			AnomalyManager.get(server.getOverworld()).onPlayerJoin(player);
 		});
+		ServerLivingEntityEvents.AFTER_DEATH.register(AnomalyBossDrops::onDeath);
 		WitchWardCommands.register();
 		WitchWardMod.LOGGER.info("Registered Witch Ward anomaly events");
 	}

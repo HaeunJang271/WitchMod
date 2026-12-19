@@ -3,6 +3,7 @@ package net.haeun.witchward.divination;
 import net.haeun.witchward.anomaly.AnomalyManager;
 import net.haeun.witchward.anomaly.AnomalyPhase;
 import net.haeun.witchward.anomaly.AnomalyRules;
+import net.haeun.witchward.config.WitchWardConfig;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 
@@ -23,7 +24,11 @@ public final class AnomalyForecast {
 		ServerWorld overworld = world.getServer().getOverworld();
 		AnomalyManager manager = AnomalyManager.get(overworld);
 		boolean idle = manager.getPhase() == AnomalyPhase.IDLE;
-		long remaining = AnomalyRules.ticksUntilNextCycle(overworld.getTime(), manager.getLastStartedGameTime());
+		long remaining = AnomalyRules.ticksUntilNextCycle(
+				overworld.getTime(),
+				manager.getLastStartedGameTime(),
+				WitchWardConfig.get().anomalyCycleTicks()
+		);
 		AnomalyRules.ForecastKind kind = AnomalyRules.forecastKind(idle, remaining);
 		if (kind == AnomalyRules.ForecastKind.IN_PROGRESS) {
 			return Text.translatable("message.witch_ward.omen.in_progress", manager.getPhase().name());

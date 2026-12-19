@@ -44,6 +44,7 @@ public final class ModItemGroups {
 						entries.add(ModItems.WITCH_HAT);
 						entries.add(ModItems.WITCH_CLOAK);
 						entries.add(ModItems.WITCH_BOOTS);
+						entries.add(ModItems.ECLIPSE_CORE);
 					})
 					.build()
 	);

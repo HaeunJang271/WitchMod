@@ -1,6 +1,7 @@
 package net.haeun.witchward.divination;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.advancement.WitchAdvancements;
 import net.haeun.witchward.grimoire.GrimoireProgress;
 import net.haeun.witchward.network.DivinationNetworking;
 import net.haeun.witchward.network.DivinationPopupPayload;
@@ -35,6 +36,7 @@ public final class DivinationReadings {
 			tellResult(reader, title, body, omen);
 		}
 		sendPopups(reader, subject, DivinationPopups.rune(rune, omen));
+		WitchAdvancements.grant(reader, "first_rune");
 		WitchWardMod.LOGGER.info("Player {} read rune {} for {}", reader.getName().getString(), rune.id(), subject.getName().getString());
 	}
 
@@ -44,8 +46,9 @@ public final class DivinationReadings {
 	 * @param world 서버 월드
 	 * @param reader 리딩한 플레이어
 	 * @param subject 리딩을 받는 플레이어
+	 * @return 역방향이면 true
 	 */
-	public static void drawTarot(ServerLevel world, ServerPlayer reader, ServerPlayer subject) {
+	public static boolean drawTarot(ServerLevel world, ServerPlayer reader, ServerPlayer subject) {
 		TarotCard card = TarotCard.values()[DivinationRules.pickIndex(world.random.nextInt(TarotCard.values().length), TarotCard.values().length)];
 		boolean reversed = world.random.nextBoolean();
 		GrimoireProgress.unlockTarot(reader, card.id());
@@ -64,6 +67,7 @@ public final class DivinationReadings {
 			tellResult(reader, title, body, omen);
 		}
 		sendPopups(reader, subject, DivinationPopups.tarot(card, reversed, omen));
+		WitchAdvancements.grant(reader, "first_tarot");
 		WitchWardMod.LOGGER.info(
 				"Player {} read tarot {} {} for {}",
 				reader.getName().getString(),
@@ -71,6 +75,7 @@ public final class DivinationReadings {
 				reversed ? "reversed" : "upright",
 				subject.getName().getString()
 		);
+		return reversed;
 	}
 
 	private static void tellResult(ServerPlayer player, Component title, Component body, Component omen) {

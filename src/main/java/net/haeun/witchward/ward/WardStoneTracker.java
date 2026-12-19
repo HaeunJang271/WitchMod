@@ -181,7 +181,7 @@ public final class WardStoneTracker {
 					x,
 					y,
 					z,
-					WardConstants.PROTECTION_RADIUS
+					WardConstants.protectionRadius()
 			)) {
 				continue;
 			}

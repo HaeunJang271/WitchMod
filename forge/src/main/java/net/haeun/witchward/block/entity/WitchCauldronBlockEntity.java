@@ -13,6 +13,7 @@ import net.haeun.witchward.brew.CauldronRules;
 import net.haeun.witchward.moon.MoonPhaseHelper;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModItems;
+import net.haeun.witchward.vfx.WitchVfx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -122,6 +123,7 @@ public class WitchCauldronBlockEntity extends BlockEntity {
 			return;
 		}
 		cauldron.spawnBrewParticles(serverWorld);
+		WitchVfx.playCauldronBoil(serverWorld, pos);
 	}
 
 	@Override

@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": { "item": "witch_ward:fire_shard" },
+    "title": { "translate": "advancement.witch_ward.root.title" },
+    "description": { "translate": "advancement.witch_ward.root.description" },
+    "background": "minecraft:textures/block/amethyst_block.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fire": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["witch_ward:fire_shard"] }] } },
+    "water": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["witch_ward:water_shard"] }] } },
+    "air": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["witch_ward:air_shard"] }] } },
+    "earth": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["witch_ward:earth_shard"] }] } }
+  },
+  "requirements": [["fire", "water", "air", "earth"]]
+}

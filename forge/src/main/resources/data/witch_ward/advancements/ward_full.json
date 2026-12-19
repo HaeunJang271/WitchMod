@@ -1,0 +1,14 @@
+{
+  "parent": "witch_ward:ward_placed",
+  "display": {
+    "icon": { "item": "witch_ward:ward_oil" },
+    "title": { "translate": "advancement.witch_ward.ward_full.title" },
+    "description": { "translate": "advancement.witch_ward.ward_full.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "granted": { "trigger": "minecraft:impossible" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "witch_ward:ward_full",
+  "display": {
+    "icon": { "item": "witch_ward:eclipse_core" },
+    "title": { "translate": "advancement.witch_ward.anomaly_clear.title" },
+    "description": { "translate": "advancement.witch_ward.anomaly_clear.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "granted": { "trigger": "minecraft:impossible" }
+  }
+}

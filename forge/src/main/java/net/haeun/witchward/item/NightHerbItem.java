@@ -77,6 +77,7 @@ public class NightHerbItem extends Item {
 	 */
 	@Override
 	public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag context) {
-		tooltip.add(Component.translatable("tooltip.witch_ward.night_herb"));
+		WitchItemTooltips.addEffect(tooltip, "tooltip.witch_ward.night_herb");
+		WitchItemTooltips.addUse(tooltip, "tooltip.witch_ward.night_herb.use");
 	}
 }

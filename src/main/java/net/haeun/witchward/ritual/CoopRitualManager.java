@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.vfx.WitchVfx;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -54,6 +55,7 @@ public final class CoopRitualManager {
 		}
 		ACTIVE.put(key, new ActiveRitual(world.getRegistryKey(), ChalkCircleRules.hasCoopBonus(players)));
 		world.playSound(null, center, SoundEvents.BLOCK_BELL_USE, SoundCategory.BLOCKS, 1.0F, 0.8F);
+		WitchVfx.playChalkRitualStart(world, center);
 		player.sendMessage(Text.translatable("message.witch_ward.coop.started", players), false);
 		WitchWardMod.LOGGER.info("Started coop ritual at {} with {} players", center, players);
 		return true;
@@ -114,6 +116,7 @@ public final class CoopRitualManager {
 		CandleTally tally = ChalkCircleFinder.tallyCandles(world, center);
 		var players = ChalkCircleFinder.nearbyPlayers(world, center);
 		CoopRitualEffects.apply(world, center, tally, players, ritual.coopBonus);
+		WitchVfx.playRitualComplete(world, center);
 		broadcastNear(world, center, "message.witch_ward.coop.complete");
 		WitchWardMod.LOGGER.info("Completed coop ritual at {}", center);
 	}

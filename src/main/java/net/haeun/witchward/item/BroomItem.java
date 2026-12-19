@@ -87,6 +87,7 @@ public class BroomItem extends Item {
 	 */
 	@Override
 	public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-		tooltip.add(Text.translatable("tooltip.witch_ward.broom.fuel", readFuel(stack)));
+		WitchItemTooltips.addEffect(tooltip, "tooltip.witch_ward.broom.fuel", readFuel(stack));
+		WitchItemTooltips.addUse(tooltip, "tooltip.witch_ward.witch_broom.use");
 	}
 }

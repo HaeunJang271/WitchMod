@@ -77,6 +77,7 @@ public class MoonDewItem extends Item {
 	 */
 	@Override
 	public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-		tooltip.add(Text.translatable("tooltip.witch_ward.moon_dew"));
+		WitchItemTooltips.addEffect(tooltip, "tooltip.witch_ward.moon_dew");
+		WitchItemTooltips.addUse(tooltip, "tooltip.witch_ward.moon_dew.use");
 	}
 }
