@@ -2,7 +2,7 @@
 
 ![Witch Ward banner](docs/witch_ward_banner.png)
 
-Minecraft 1.20.1 Fabric 모드입니다. 현재 Step 1만 포함합니다.
+Minecraft 1.20.1 Fabric 모드입니다.
 
 - 원소 파편 4종
 - 결계석(`ward_stone`)과 에너지/보호 반경
@@ -24,4 +24,3 @@ Minecraft 1.20.1 Fabric 모드입니다. 현재 Step 1만 포함합니다.
 결과: `forge/build/libs/witch_ward-0.1.0.jar`
 
 실행: Forge 1.20.1 인스턴스에 넣으면 됩니다. 개발 실행은 `.\gradlew.bat runClient`입니다.
-# WitchMod
