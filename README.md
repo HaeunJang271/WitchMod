@@ -24,3 +24,5 @@ Minecraft 1.20.1 Fabric 모드입니다. 현재 Step 1만 포함합니다.
 결과: `forge/build/libs/witch_ward-0.1.0.jar`
 
 실행: Forge 1.20.1 인스턴스에 넣으면 됩니다. 개발 실행은 `.\gradlew.bat runClient`입니다.
+
+모드 설명: https://app.notion.com/p/43b825a2650380be9325d2786f770ca4?source=copy_link
