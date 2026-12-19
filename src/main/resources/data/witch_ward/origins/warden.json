@@ -1,0 +1,11 @@
+{
+  "powers": [],
+  "icon": {
+    "item": "witch_ward:ward_stone"
+  },
+  "impact": 2,
+  "order": 13,
+  "unchoosable": false,
+  "name": "origin.witch_ward.warden.name",
+  "description": "origin.witch_ward.warden.description"
+}

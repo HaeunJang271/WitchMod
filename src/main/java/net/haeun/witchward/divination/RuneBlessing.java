@@ -1,0 +1,25 @@
+package net.haeun.witchward.divination;
+
+/**
+ * 룬이 부여하는 축복 종류입니다.
+ */
+public enum RuneBlessing {
+	LUCK_XP,
+	STRENGTH,
+	HEALTH_BOOST,
+	NIGHT_VISION,
+	NIGHT_VISION_OMEN,
+	SPEED,
+	FIRE_RESISTANCE,
+	LUCK,
+	REGENERATION,
+	RESISTANCE,
+	SLOW_FALLING,
+	HASTE_REGEN,
+	RESISTANCE_ABSORPTION,
+	WATER_BREATHING,
+	HERO,
+	ABSORPTION,
+	HASTE,
+	JUMP
+}

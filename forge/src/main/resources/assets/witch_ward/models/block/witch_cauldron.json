@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "witch_ward:block/witch_cauldron_top",
+    "bottom": "witch_ward:block/witch_cauldron_side",
+    "side": "witch_ward:block/witch_cauldron_side"
+  }
+}

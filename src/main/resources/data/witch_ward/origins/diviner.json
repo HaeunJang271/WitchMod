@@ -1,0 +1,11 @@
+{
+  "powers": [],
+  "icon": {
+    "item": "witch_ward:tarot_deck"
+  },
+  "impact": 1,
+  "order": 11,
+  "unchoosable": false,
+  "name": "origin.witch_ward.diviner.name",
+  "description": "origin.witch_ward.diviner.description"
+}

@@ -1,0 +1,97 @@
+package net.haeun.witchward.divination;
+
+import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.grimoire.GrimoireProgress;
+import net.haeun.witchward.network.DivinationNetworking;
+import net.haeun.witchward.network.DivinationPopupPayload;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+
+/**
+ * 룬과 타로 뽑기 결과를 적용하고 메시지를 보냅니다.
+ */
+public final class DivinationReadings {
+	private DivinationReadings() {
+	}
+
+	/**
+	 * 룬 하나를 뽑아 대상에게 효과를 주고 점괘를 알립니다.
+	 *
+	 * @param world 서버 월드
+	 * @param reader 리딩한 플레이어
+	 * @param subject 리딩을 받는 플레이어
+	 */
+	public static void drawRune(ServerWorld world, ServerPlayerEntity reader, ServerPlayerEntity subject) {
+		RuneType rune = RuneType.values()[DivinationRules.pickIndex(world.random.nextInt(RuneType.values().length), RuneType.values().length)];
+		GrimoireProgress.unlockRune(reader, rune.id());
+		DivinationEffects.applyRune(world, subject, rune);
+		announceReader(reader, subject, "message.witch_ward.reading.rune_for");
+		Text title = Text.translatable("message.witch_ward.rune.drawn", rune.symbol(), Text.translatable(rune.nameKey()));
+		Text body = Text.translatable(rune.fortuneKey());
+		Text omen = rune.revealsAnomaly() ? AnomalyForecast.describe(world) : null;
+		tellResult(subject, title, body, omen);
+		if (reader != subject) {
+			tellResult(reader, title, body, omen);
+		}
+		sendPopups(reader, subject, DivinationPopups.rune(rune, omen));
+		WitchWardMod.LOGGER.info("Player {} read rune {} for {}", reader.getName().getString(), rune.id(), subject.getName().getString());
+	}
+
+	/**
+	 * 타로 한 장을 뽑아 대상에게 효과를 주고 해석을 알립니다.
+	 *
+	 * @param world 서버 월드
+	 * @param reader 리딩한 플레이어
+	 * @param subject 리딩을 받는 플레이어
+	 */
+	public static void drawTarot(ServerWorld world, ServerPlayerEntity reader, ServerPlayerEntity subject) {
+		TarotCard card = TarotCard.values()[DivinationRules.pickIndex(world.random.nextInt(TarotCard.values().length), TarotCard.values().length)];
+		boolean reversed = world.random.nextBoolean();
+		GrimoireProgress.unlockTarot(reader, card.id());
+		if (reversed) {
+			DivinationEffects.applyReversedTarot(world, subject, card);
+		} else {
+			DivinationEffects.applyUprightTarot(subject, card);
+		}
+		announceReader(reader, subject, "message.witch_ward.reading.tarot_for");
+		Text orientation = Text.translatable(reversed ? "tarot.witch_ward.reversed" : "tarot.witch_ward.upright");
+		Text title = Text.translatable("message.witch_ward.tarot.drawn", Text.translatable(card.nameKey()), orientation);
+		Text body = Text.translatable(card.meaningKey(reversed));
+		Text omen = card.revealsAnomaly() ? AnomalyForecast.describe(world) : null;
+		tellResult(subject, title, body, omen);
+		if (reader != subject) {
+			tellResult(reader, title, body, omen);
+		}
+		sendPopups(reader, subject, DivinationPopups.tarot(card, reversed, omen));
+		WitchWardMod.LOGGER.info(
+				"Player {} read tarot {} {} for {}",
+				reader.getName().getString(),
+				card.id(),
+				reversed ? "reversed" : "upright",
+				subject.getName().getString()
+		);
+	}
+
+	private static void tellResult(ServerPlayerEntity player, Text title, Text body, Text omen) {
+		player.sendMessage(title, false);
+		player.sendMessage(body, false);
+		if (omen != null) {
+			player.sendMessage(omen, false);
+		}
+	}
+
+	private static void sendPopups(ServerPlayerEntity reader, ServerPlayerEntity subject, DivinationPopupPayload payload) {
+		DivinationNetworking.sendPopup(subject, payload);
+		if (reader != subject) {
+			DivinationNetworking.sendPopup(reader, payload);
+		}
+	}
+
+	private static void announceReader(ServerPlayerEntity reader, ServerPlayerEntity subject, String key) {
+		if (reader != subject) {
+			subject.sendMessage(Text.translatable(key, reader.getDisplayName()), false);
+			reader.sendMessage(Text.translatable("message.witch_ward.reading.done", subject.getDisplayName()), true);
+		}
+	}
+}

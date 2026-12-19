@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_boots"
+    },
+    {
+      "item": "witch_ward:earth_shard"
+    },
+    {
+      "item": "witch_ward:earth_shard"
+    },
+    {
+      "item": "witch_ward:night_herb"
+    }
+  ],
+  "result": {
+    "item": "witch_ward:witch_boots",
+    "count": 1
+  }
+}

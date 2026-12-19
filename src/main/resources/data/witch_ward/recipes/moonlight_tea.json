@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "witch_ward:night_herb"
+    },
+    {
+      "item": "witch_ward:moon_dew"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "witch_ward:moonlight_tea",
+    "count": 1
+  }
+}

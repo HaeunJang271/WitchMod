@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "net.haeun.witchward.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "witch_ward.refmap.json",
+  "mixins": [
+    "MobEntityMixin",
+    "LivingEntityJumpAccessor",
+    "MobEntityGoalAccessor",
+    "CreeperEntityMixin",
+    "LivingEntityGearMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

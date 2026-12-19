@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "witch_ward:moon_dew"
+    },
+    {
+      "item": "witch_ward:earth_shard"
+    }
+  ],
+  "result": {
+    "item": "witch_ward:ritual_chalk",
+    "count": 1
+  }
+}

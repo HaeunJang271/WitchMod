@@ -1,0 +1,11 @@
+{
+  "powers": [],
+  "icon": {
+    "item": "witch_ward:night_herb"
+  },
+  "impact": 1,
+  "order": 10,
+  "unchoosable": false,
+  "name": "origin.witch_ward.herbalist.name",
+  "description": "origin.witch_ward.herbalist.description"
+}

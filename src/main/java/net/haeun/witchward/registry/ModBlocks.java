@@ -1,0 +1,83 @@
+package net.haeun.witchward.registry;
+
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.block.AltarBlock;
+import net.haeun.witchward.block.ChalkCircleBlock;
+import net.haeun.witchward.block.IncenseBurnerBlock;
+import net.haeun.witchward.block.ReadingTableBlock;
+import net.haeun.witchward.block.WardStoneBlock;
+import net.haeun.witchward.block.WitchCauldronBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+
+/**
+ * Witch Ward 블록 등록소입니다.
+ */
+public final class ModBlocks {
+	public static final Block WARD_STONE = register(
+			"ward_stone",
+			new WardStoneBlock(FabricBlockSettings.copyOf(Blocks.AMETHYST_BLOCK).strength(3.0F, 6.0F).requiresTool())
+	);
+	public static final Block ALTAR = register(
+			"altar",
+			new AltarBlock(FabricBlockSettings.copyOf(Blocks.DARK_OAK_PLANKS).strength(2.5F, 6.0F).nonOpaque())
+	);
+	public static final Block READING_TABLE = register(
+			"reading_table",
+			new ReadingTableBlock(FabricBlockSettings.copyOf(Blocks.DARK_OAK_PLANKS).strength(2.5F, 6.0F).nonOpaque())
+	);
+	public static final Block WITCH_CAULDRON = register(
+			"witch_cauldron",
+			new WitchCauldronBlock(FabricBlockSettings.copyOf(Blocks.CAULDRON).strength(2.0F, 6.0F).requiresTool())
+	);
+	public static final Block INCENSE_BURNER = register(
+			"incense_burner",
+			new IncenseBurnerBlock(FabricBlockSettings.copyOf(Blocks.COPPER_BLOCK).strength(3.0F, 6.0F).requiresTool())
+	);
+	public static final Block CHALK_CIRCLE = registerWithoutItem(
+			"chalk_circle",
+			new ChalkCircleBlock(
+					FabricBlockSettings.copyOf(Blocks.WHITE_CARPET)
+							.noCollision()
+							.nonOpaque()
+							.strength(0.1F)
+							.sounds(net.minecraft.sound.BlockSoundGroup.WOOL)
+							.dropsNothing()
+			)
+	);
+
+	private ModBlocks() {
+	}
+
+	/**
+	 * 정적 필드 초기화를 통해 블록을 등록합니다.
+	 */
+	public static void register() {
+		WitchWardMod.LOGGER.info("Registered Witch Ward blocks");
+	}
+
+	private static Block register(String path, Block block) {
+		Registry.register(Registries.BLOCK, WitchWardMod.id(path), block);
+		Item item = new BlockItem(block, new FabricItemSettings());
+		Registry.register(Registries.ITEM, WitchWardMod.id(path), item);
+		return block;
+	}
+
+	/**
+	 * 블록 아이템 없이 블록만 등록합니다.
+	 *
+	 * @param path 레지스트리 경로
+	 * @param block 블록
+	 * @return 등록된 블록
+	 */
+	private static Block registerWithoutItem(String path, Block block) {
+		Registry.register(Registries.BLOCK, WitchWardMod.id(path), block);
+		return block;
+	}
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:cauldron"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "witch_ward:fire_shard"
+    }
+  ],
+  "result": {
+    "item": "witch_ward:witch_cauldron",
+    "count": 1
+  }
+}

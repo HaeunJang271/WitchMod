@@ -1,0 +1,60 @@
+package net.haeun.witchward.registry;
+
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.haeun.witchward.WitchWardMod;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.text.Text;
+
+/**
+ * Witch Ward 크리에이티브 아이템 그룹입니다.
+ */
+public final class ModItemGroups {
+	public static final ItemGroup MAIN = Registry.register(
+			Registries.ITEM_GROUP,
+			WitchWardMod.id("main"),
+			FabricItemGroup.builder()
+					.icon(() -> new ItemStack(ModItems.FIRE_SHARD))
+					.displayName(Text.translatable("itemGroup.witch_ward.main"))
+					.entries((context, entries) -> {
+						entries.add(ModItems.FIRE_SHARD);
+						entries.add(ModItems.WATER_SHARD);
+						entries.add(ModItems.AIR_SHARD);
+						entries.add(ModItems.EARTH_SHARD);
+						entries.add(ModBlocks.WARD_STONE);
+						entries.add(ModBlocks.ALTAR);
+						entries.add(ModBlocks.READING_TABLE);
+						entries.add(ModItems.RUNE_STONE);
+						entries.add(ModItems.TAROT_DECK);
+						entries.add(ModItems.WITCH_BROOM);
+						entries.add(ModItems.NIGHT_HERB);
+						entries.add(ModItems.MOON_DEW);
+						entries.add(ModItems.MOONLIGHT_TEA);
+						entries.add(ModItems.NYX_CHARM);
+						entries.add(ModItems.GRIMOIRE);
+						entries.add(ModBlocks.WITCH_CAULDRON);
+						entries.add(ModBlocks.INCENSE_BURNER);
+						entries.add(ModItems.PURIFYING_POTION);
+						entries.add(ModItems.WARD_OIL);
+						entries.add(ModItems.MOON_MIST_INCENSE);
+						entries.add(ModItems.FAMILIAR_CONTRACT);
+						entries.add(ModItems.RITUAL_CHALK);
+						entries.add(ModItems.WITCH_HAT);
+						entries.add(ModItems.WITCH_CLOAK);
+						entries.add(ModItems.WITCH_BOOTS);
+					})
+					.build()
+	);
+
+	private ModItemGroups() {
+	}
+
+	/**
+	 * 정적 필드 초기화를 통해 아이템 그룹을 등록합니다.
+	 */
+	public static void register() {
+		WitchWardMod.LOGGER.info("Registered Witch Ward item group");
+	}
+}

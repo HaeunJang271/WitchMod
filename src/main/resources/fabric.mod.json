@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "witch_ward",
+  "version": "${version}",
+  "name": "Witch Ward",
+  "description": "A witch-themed ward mod. Step 1 adds elemental shards and the ward stone.",
+  "icon": "assets/witch_ward/icon.png",
+  "authors": [
+    "haeun"
+  ],
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.haeun.witchward.WitchWardMod"
+    ],
+    "client": [
+      "net.haeun.witchward.client.WitchWardClient"
+    ]
+  },
+  "mixins": [
+    "witch_ward.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

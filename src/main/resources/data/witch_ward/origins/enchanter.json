@@ -1,0 +1,11 @@
+{
+  "powers": [],
+  "icon": {
+    "item": "witch_ward:altar"
+  },
+  "impact": 2,
+  "order": 12,
+  "unchoosable": false,
+  "name": "origin.witch_ward.enchanter.name",
+  "description": "origin.witch_ward.enchanter.description"
+}
