@@ -9,6 +9,7 @@ public final class WardConstants {
 	public static final int MAX_ENERGY = 100;
 	public static final int SHARD_ENERGY_GAIN = 20;
 	public static final int HERB_ENERGY_GAIN = 15;
+	public static final int DRIED_HERB_ENERGY_GAIN = 25;
 	public static final int OIL_ENERGY_GAIN = 40;
 	public static final int PROTECTION_RADIUS = 24;
 	public static final int EFFECT_INTERVAL_TICKS = 20;

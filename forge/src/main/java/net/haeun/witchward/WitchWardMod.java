@@ -14,6 +14,7 @@ import net.haeun.witchward.network.WitchWardNetwork;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModBlocks;
 import net.haeun.witchward.registry.ModEntities;
+import net.haeun.witchward.registry.ModFeatures;
 import net.haeun.witchward.registry.ModItemGroups;
 import net.haeun.witchward.registry.ModItems;
 import net.haeun.witchward.ritual.AltarRitualRegistry;
@@ -54,6 +55,7 @@ public final class WitchWardMod {
 		modBus.addListener(this::onRegister);
 		modBus.addListener(this::onCommonSetup);
 		modBus.addListener(ModEntities::onAttributeCreation);
+		ModFeatures.register(modBus);
 	}
 
 	private void onRegister(RegisterEvent event) {

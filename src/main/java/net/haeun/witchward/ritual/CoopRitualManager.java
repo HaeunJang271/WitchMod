@@ -1,6 +1,7 @@
 package net.haeun.witchward.ritual;
 
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -57,6 +58,14 @@ public final class CoopRitualManager {
 		world.playSound(null, center, SoundEvents.BLOCK_BELL_USE, SoundCategory.BLOCKS, 1.0F, 0.8F);
 		WitchVfx.playChalkRitualStart(world, center);
 		player.sendMessage(Text.translatable("message.witch_ward.coop.started", players), false);
+		List<ServerPlayerEntity> synergyPlayers = ChalkCircleFinder.nearbyPlayers(
+				world,
+				center,
+				ChalkCircleRules.SYNERGY_RADIUS
+		);
+		if (ChalkCircleRules.hasCoopBonus(synergyPlayers.size())) {
+			CoopRitualSynergy.announce(world, center, synergyPlayers);
+		}
 		WitchWardMod.LOGGER.info("Started coop ritual at {} with {} players", center, players);
 		return true;
 	}
@@ -115,7 +124,16 @@ public final class CoopRitualManager {
 		}
 		CandleTally tally = ChalkCircleFinder.tallyCandles(world, center);
 		var players = ChalkCircleFinder.nearbyPlayers(world, center);
-		CoopRitualEffects.apply(world, center, tally, players, ritual.coopBonus);
+		List<ServerPlayerEntity> synergyPlayers = ChalkCircleFinder.nearbyPlayers(
+				world,
+				center,
+				ChalkCircleRules.SYNERGY_RADIUS
+		);
+		boolean synergy = ChalkCircleRules.hasCoopBonus(synergyPlayers.size());
+		CoopRitualEffects.apply(world, center, tally, players, ritual.coopBonus, synergy);
+		if (synergy) {
+			CoopRitualSynergy.grantBonusShards(world, synergyPlayers);
+		}
 		WitchVfx.playRitualComplete(world, center);
 		broadcastNear(world, center, "message.witch_ward.coop.complete");
 		WitchWardMod.LOGGER.info("Completed coop ritual at {}", center);

@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:taiga"
+  ],
+  "features": "witch_ward:wild_altar",
+  "step": "surface_structures"
+}

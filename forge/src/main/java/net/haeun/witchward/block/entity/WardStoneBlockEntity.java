@@ -267,7 +267,7 @@ public class WardStoneBlockEntity extends BlockEntity {
 		}
 	}
 
-	private boolean applyCharge(Player player, ItemStack stack, int nextEnergy) {
+	boolean applyCharge(Player player, ItemStack stack, int nextEnergy) {
 		if (!player.getAbilities().instabuild) {
 			stack.shrink(1);
 		}

@@ -5,7 +5,11 @@ import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.block.AltarBlock;
 import net.haeun.witchward.block.ChalkCircleBlock;
+import net.haeun.witchward.block.CrystalLampBlock;
+import net.haeun.witchward.block.HerbDryingRackBlock;
+import net.haeun.witchward.block.HerbPotBlock;
 import net.haeun.witchward.block.IncenseBurnerBlock;
+import net.haeun.witchward.furniture.FurnitureRules;
 import net.haeun.witchward.block.ReadingTableBlock;
 import net.haeun.witchward.block.WardStoneBlock;
 import net.haeun.witchward.block.WitchCauldronBlock;
@@ -40,6 +44,23 @@ public final class ModBlocks {
 	public static final Block INCENSE_BURNER = register(
 			"incense_burner",
 			new IncenseBurnerBlock(FabricBlockSettings.copyOf(Blocks.COPPER_BLOCK).strength(3.0F, 6.0F).requiresTool())
+	);
+	public static final Block HERB_DRYING_RACK = register(
+			"herb_drying_rack",
+			new HerbDryingRackBlock(FabricBlockSettings.copyOf(Blocks.OAK_PLANKS).strength(1.5F).nonOpaque())
+	);
+	public static final Block CRYSTAL_LAMP = register(
+			"crystal_lamp",
+			new CrystalLampBlock(
+					FabricBlockSettings.copyOf(Blocks.AMETHYST_BLOCK)
+							.strength(0.8F)
+							.nonOpaque()
+							.luminance(state -> state.get(CrystalLampBlock.LIT) ? FurnitureRules.LAMP_LIGHT : 0)
+			)
+	);
+	public static final Block HERB_POT = register(
+			"herb_pot",
+			new HerbPotBlock(FabricBlockSettings.copyOf(Blocks.FLOWER_POT).strength(0.6F).nonOpaque().luminance(state -> FurnitureRules.POT_LIGHT))
 	);
 	public static final Block CHALK_CIRCLE = registerWithoutItem(
 			"chalk_circle",
@@ -76,7 +97,10 @@ public final class ModBlocks {
 		return "ward_stone".equals(path)
 				|| "altar".equals(path)
 				|| "witch_cauldron".equals(path)
-				|| "incense_burner".equals(path);
+				|| "incense_burner".equals(path)
+				|| "herb_drying_rack".equals(path)
+				|| "crystal_lamp".equals(path)
+				|| "herb_pot".equals(path);
 	}
 
 	/**

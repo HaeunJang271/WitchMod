@@ -2,7 +2,9 @@ package net.haeun.witchward.registry;
 
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.item.BroomItem;
+import net.haeun.witchward.item.DriedNightHerbItem;
 import net.haeun.witchward.item.EclipseCoreItem;
+import net.haeun.witchward.item.ElementalWandItem;
 import net.haeun.witchward.item.ElementShardItem;
 import net.haeun.witchward.item.ElementType;
 import net.haeun.witchward.item.FamiliarContractItem;
@@ -13,6 +15,7 @@ import net.haeun.witchward.item.MoonlightTeaItem;
 import net.haeun.witchward.item.NightHerbItem;
 import net.haeun.witchward.item.NyxCharmItem;
 import net.haeun.witchward.item.PurifyingPotionItem;
+import net.haeun.witchward.item.RecallLanternItem;
 import net.haeun.witchward.item.RitualChalkItem;
 import net.haeun.witchward.item.RuneStoneItem;
 import net.haeun.witchward.item.TarotDeckItem;
@@ -35,6 +38,7 @@ public final class ModItems {
 	public static final Item TAROT_DECK = register("tarot_deck", new TarotDeckItem(new Item.Settings().maxCount(1)));
 	public static final Item WITCH_BROOM = register("witch_broom", new BroomItem(new Item.Settings().maxCount(1)));
 	public static final Item NIGHT_HERB = register("night_herb", new NightHerbItem(new Item.Settings()));
+	public static final Item DRIED_NIGHT_HERB = register("dried_night_herb", new DriedNightHerbItem(new Item.Settings()));
 	public static final Item MOON_DEW = register("moon_dew", new MoonDewItem(new Item.Settings()));
 	public static final Item MOONLIGHT_TEA = register("moonlight_tea", new MoonlightTeaItem(new Item.Settings().maxCount(16)));
 	public static final Item NYX_CHARM = register("nyx_charm", new NyxCharmItem(new Item.Settings().maxCount(1)));
@@ -53,6 +57,8 @@ public final class ModItems {
 			new WitchArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Settings(), "tooltip.witch_ward.witch_cloak")
 	);
 	public static final Item ECLIPSE_CORE = register("eclipse_core", new EclipseCoreItem(new Item.Settings().maxCount(16)));
+	public static final Item ELEMENTAL_WAND = register("elemental_wand", new ElementalWandItem(new Item.Settings().maxCount(1)));
+	public static final Item RECALL_LANTERN = register("recall_lantern", new RecallLanternItem(new Item.Settings().maxCount(1)));
 	public static final Item WITCH_BOOTS = register(
 			"witch_boots",
 			new WitchArmorItem(ArmorItem.Type.BOOTS, new Item.Settings(), "tooltip.witch_ward.witch_boots")

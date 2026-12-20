@@ -1,6 +1,7 @@
 package net.haeun.witchward.night;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.furniture.FurnitureRules;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -57,6 +58,28 @@ public final class ConsumableEffects {
 					);
 				}
 				WitchWardMod.LOGGER.info("{} ate night herb at night={}", player.getName().getString(), night);
+			}
+			if (!player.getAbilities().creativeMode) {
+				stack.decrement(1);
+			}
+		}
+		return stack;
+	}
+
+	/**
+	 * 말린 밤의 허브를 먹습니다. 밤낮과 관계없이 재생과 허기를 줍니다.
+	 *
+	 * @param stack 먹은 아이템
+	 * @param world 월드
+	 * @param user 사용자
+	 * @return 남은 아이템
+	 */
+	public static ItemStack eatDriedNightHerb(ItemStack stack, World world, LivingEntity user) {
+		if (user instanceof PlayerEntity player) {
+			if (!world.isClient) {
+				player.addStatusEffect(effect(StatusEffects.REGENERATION, FurnitureRules.DRIED_REGEN_TICKS));
+				player.getHungerManager().add(FurnitureRules.DRIED_HUNGER, FurnitureRules.DRIED_SATURATION);
+				WitchWardMod.LOGGER.info("{} ate dried night herb", player.getName().getString());
 			}
 			if (!player.getAbilities().creativeMode) {
 				stack.decrement(1);

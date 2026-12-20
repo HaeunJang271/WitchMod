@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_rack"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "dry": "1"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "dry": "2"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "dry": "3"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "dry": "4"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry4"
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_rack",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "dry": "1"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "dry": "2"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "dry": "3"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "dry": "4"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_rack",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "dry": "1"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "dry": "2"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "dry": "3"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "dry": "4"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_rack",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "dry": "1"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "dry": "2"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "dry": "3"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "dry": "4"
+      },
+      "apply": {
+        "model": "witch_ward:block/herb_drying_herbs_dry4",
+        "y": 90
+      }
+    }
+  ]
+}

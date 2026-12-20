@@ -24,4 +24,41 @@ public enum ElementType {
 	public String itemPath() {
 		return itemPath;
 	}
+
+	/**
+	 * 지팡이 NBT에 저장하는 원소 키를 반환합니다.
+	 *
+	 * @return fire, water, air, earth
+	 */
+	public String wandKey() {
+		return name().toLowerCase(java.util.Locale.ROOT);
+	}
+
+	/**
+	 * 지팡이 원소 키를 해석합니다. 없거나 잘못되면 불입니다.
+	 *
+	 * @param key NBT 값
+	 * @return 원소
+	 */
+	public static ElementType fromWandKey(String key) {
+		if (key == null || key.isBlank()) {
+			return FIRE;
+		}
+		for (ElementType type : values()) {
+			if (type.wandKey().equals(key)) {
+				return type;
+			}
+		}
+		return FIRE;
+	}
+
+	/**
+	 * 다음 원소로 순환합니다.
+	 *
+	 * @return 다음 원소
+	 */
+	public ElementType next() {
+		ElementType[] values = values();
+		return values[(ordinal() + 1) % values.length];
+	}
 }

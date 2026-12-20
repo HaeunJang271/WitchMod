@@ -2,7 +2,9 @@ package net.haeun.witchward.registry;
 
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.item.BroomItem;
+import net.haeun.witchward.item.DriedNightHerbItem;
 import net.haeun.witchward.item.EclipseCoreItem;
+import net.haeun.witchward.item.ElementalWandItem;
 import net.haeun.witchward.item.ElementShardItem;
 import net.haeun.witchward.item.ElementType;
 import net.haeun.witchward.item.FamiliarContractItem;
@@ -13,6 +15,7 @@ import net.haeun.witchward.item.MoonlightTeaItem;
 import net.haeun.witchward.item.NightHerbItem;
 import net.haeun.witchward.item.NyxCharmItem;
 import net.haeun.witchward.item.PurifyingPotionItem;
+import net.haeun.witchward.item.RecallLanternItem;
 import net.haeun.witchward.item.RitualChalkItem;
 import net.haeun.witchward.item.RuneStoneItem;
 import net.haeun.witchward.item.TarotDeckItem;
@@ -35,6 +38,7 @@ public final class ModItems {
 	public static Item TAROT_DECK;
 	public static Item WITCH_BROOM;
 	public static Item NIGHT_HERB;
+	public static Item DRIED_NIGHT_HERB;
 	public static Item MOON_DEW;
 	public static Item MOONLIGHT_TEA;
 	public static Item NYX_CHARM;
@@ -48,6 +52,8 @@ public final class ModItems {
 	public static Item WITCH_CLOAK;
 	public static Item WITCH_BOOTS;
 	public static Item ECLIPSE_CORE;
+	public static Item ELEMENTAL_WAND;
+	public static Item RECALL_LANTERN;
 
 	private ModItems() {
 	}
@@ -67,6 +73,7 @@ public final class ModItems {
 			TAROT_DECK = register(helper, "tarot_deck", new TarotDeckItem(new Item.Properties().stacksTo(1)));
 			WITCH_BROOM = register(helper, "witch_broom", new BroomItem(new Item.Properties().stacksTo(1)));
 			NIGHT_HERB = register(helper, "night_herb", new NightHerbItem(new Item.Properties()));
+			DRIED_NIGHT_HERB = register(helper, "dried_night_herb", new DriedNightHerbItem(new Item.Properties()));
 			MOON_DEW = register(helper, "moon_dew", new MoonDewItem(new Item.Properties()));
 			MOONLIGHT_TEA = register(helper, "moonlight_tea", new MoonlightTeaItem(new Item.Properties().stacksTo(16)));
 			NYX_CHARM = register(helper, "nyx_charm", new NyxCharmItem(new Item.Properties().stacksTo(1)));
@@ -80,6 +87,8 @@ public final class ModItems {
 			WITCH_CLOAK = register(helper, "witch_cloak", new WitchArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties(), "tooltip.witch_ward.witch_cloak"));
 			WITCH_BOOTS = register(helper, "witch_boots", new WitchArmorItem(ArmorItem.Type.BOOTS, new Item.Properties(), "tooltip.witch_ward.witch_boots"));
 			ECLIPSE_CORE = register(helper, "eclipse_core", new EclipseCoreItem(new Item.Properties().stacksTo(16)));
+			ELEMENTAL_WAND = register(helper, "elemental_wand", new ElementalWandItem(new Item.Properties().stacksTo(1)));
+			RECALL_LANTERN = register(helper, "recall_lantern", new RecallLanternItem(new Item.Properties().stacksTo(1)));
 			ModBlocks.registerBlockItems(helper);
 			WitchWardMod.LOGGER.info("Registered Witch Ward items");
 		});

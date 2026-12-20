@@ -40,19 +40,21 @@ public final class CoopRitualEffects {
 	 * @param tally 양초 집계
 	 * @param players 반경 안 플레이어
 	 * @param startedWithBonus 시작 시 2인 이상인지
+	 * @param synergy 반경 5블록 협동 시너지인지
 	 */
 	public static void apply(
 			ServerWorld world,
 			BlockPos center,
 			CandleTally tally,
 			List<ServerPlayerEntity> players,
-			boolean startedWithBonus
+			boolean startedWithBonus,
+			boolean synergy
 	) {
 		if (tally.matchesCalm()) {
 			applyCalm(world, players, startedWithBonus);
 		}
 		if (tally.matchesWard()) {
-			applyWard(world, center, players);
+			applyWard(world, center, players, synergy);
 		}
 		if (tally.matchesGift()) {
 			applyGift(world, players);
@@ -80,7 +82,7 @@ public final class CoopRitualEffects {
 		}
 	}
 
-	private static void applyWard(ServerWorld world, BlockPos center, List<ServerPlayerEntity> players) {
+	private static void applyWard(ServerWorld world, BlockPos center, List<ServerPlayerEntity> players, boolean synergy) {
 		int filled = 0;
 		for (BlockPos stonePos : WardStoneTracker.getInstance().getLoadedStones(world)) {
 			if (!ChalkCircleRules.withinRadius(stonePos.getSquaredDistance(center), ChalkCircleRules.WARD_RADIUS)) {
@@ -95,7 +97,7 @@ public final class CoopRitualEffects {
 		for (ServerPlayerEntity player : players) {
 			player.addStatusEffect(new StatusEffectInstance(
 					StatusEffects.REGENERATION,
-					ChalkCircleRules.REGEN_TICKS,
+					ChalkCircleRules.buffTicks(ChalkCircleRules.REGEN_TICKS, synergy),
 					ChalkCircleRules.REGEN_AMPLIFIER,
 					false,
 					true,

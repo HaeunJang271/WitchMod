@@ -3,7 +3,11 @@ package net.haeun.witchward.registry;
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.block.AltarBlock;
 import net.haeun.witchward.block.ChalkCircleBlock;
+import net.haeun.witchward.block.CrystalLampBlock;
+import net.haeun.witchward.block.HerbDryingRackBlock;
+import net.haeun.witchward.block.HerbPotBlock;
 import net.haeun.witchward.block.IncenseBurnerBlock;
+import net.haeun.witchward.furniture.FurnitureRules;
 import net.haeun.witchward.block.ReadingTableBlock;
 import net.haeun.witchward.block.WardStoneBlock;
 import net.haeun.witchward.block.WitchCauldronBlock;
@@ -27,6 +31,9 @@ public final class ModBlocks {
 	public static Block WITCH_CAULDRON;
 	public static Block INCENSE_BURNER;
 	public static Block CHALK_CIRCLE;
+	public static Block HERB_DRYING_RACK;
+	public static Block CRYSTAL_LAMP;
+	public static Block HERB_POT;
 
 	private ModBlocks() {
 	}
@@ -48,6 +55,15 @@ public final class ModBlocks {
 					BlockBehaviour.Properties.copy(Blocks.CAULDRON).strength(2.0F, 6.0F).requiresCorrectToolForDrops()));
 			INCENSE_BURNER = register(helper, "incense_burner", new IncenseBurnerBlock(
 					BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK).strength(3.0F, 6.0F).requiresCorrectToolForDrops()));
+			HERB_DRYING_RACK = register(helper, "herb_drying_rack", new HerbDryingRackBlock(
+					BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(1.5F).noOcclusion()));
+			CRYSTAL_LAMP = register(helper, "crystal_lamp", new CrystalLampBlock(
+					BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK)
+							.strength(0.8F)
+							.noOcclusion()
+							.lightLevel(state -> state.getValue(CrystalLampBlock.LIT) ? FurnitureRules.LAMP_LIGHT : 0)));
+			HERB_POT = register(helper, "herb_pot", new HerbPotBlock(
+					BlockBehaviour.Properties.copy(Blocks.FLOWER_POT).strength(0.6F).noOcclusion().lightLevel(state -> FurnitureRules.POT_LIGHT)));
 			CHALK_CIRCLE = register(helper, "chalk_circle", new ChalkCircleBlock(
 					BlockBehaviour.Properties.copy(Blocks.WHITE_CARPET)
 							.noCollission()
@@ -70,6 +86,9 @@ public final class ModBlocks {
 		registerItem(helper, "reading_table", READING_TABLE);
 		registerItem(helper, "witch_cauldron", WITCH_CAULDRON);
 		registerItem(helper, "incense_burner", INCENSE_BURNER);
+		registerItem(helper, "herb_drying_rack", HERB_DRYING_RACK);
+		registerItem(helper, "crystal_lamp", CRYSTAL_LAMP);
+		registerItem(helper, "herb_pot", HERB_POT);
 	}
 
 	private static Block register(RegisterEvent.RegisterHelper<Block> helper, String path, Block block) {
@@ -88,6 +107,9 @@ public final class ModBlocks {
 		return "ward_stone".equals(path)
 				|| "altar".equals(path)
 				|| "witch_cauldron".equals(path)
-				|| "incense_burner".equals(path);
+				|| "incense_burner".equals(path)
+				|| "herb_drying_rack".equals(path)
+				|| "crystal_lamp".equals(path)
+				|| "herb_pot".equals(path);
 	}
 }

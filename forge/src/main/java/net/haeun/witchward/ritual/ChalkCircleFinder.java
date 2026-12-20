@@ -155,13 +155,24 @@ public final class ChalkCircleFinder {
 	 * @return 플레이어 목록
 	 */
 	public static List<ServerPlayer> nearbyPlayers(ServerLevel world, BlockPos center) {
+		return nearbyPlayers(world, center, ChalkCircleRules.PLAYER_RADIUS);
+	}
+
+	/**
+	 * 지정 반경 안의 생존 플레이어를 모읍니다.
+	 *
+	 * @param world 서버 월드
+	 * @param center 중앙 위치
+	 * @param radius 반경
+	 * @return 생존 플레이어 목록
+	 */
+	public static List<ServerPlayer> nearbyPlayers(ServerLevel world, BlockPos center, int radius) {
 		double cx = center.getX() + 0.5D;
 		double cy = center.getY() + 0.5D;
 		double cz = center.getZ() + 0.5D;
-		return world.getPlayers(player -> ChalkCircleRules.withinRadius(
-				player.distanceToSqr(cx, cy, cz),
-				ChalkCircleRules.PLAYER_RADIUS
-		));
+		return world.getPlayers(player -> player.isAlive()
+				&& !player.isSpectator()
+				&& ChalkCircleRules.withinRadius(player.distanceToSqr(cx, cy, cz), radius));
 	}
 
 	private static CandleColor findLitCandle(Level world, BlockPos side) {

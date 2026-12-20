@@ -30,6 +30,10 @@ public final class ModItemGroups {
 						entries.add(ModItems.TAROT_DECK);
 						entries.add(ModItems.WITCH_BROOM);
 						entries.add(ModItems.NIGHT_HERB);
+						entries.add(ModItems.DRIED_NIGHT_HERB);
+						entries.add(ModBlocks.HERB_DRYING_RACK);
+						entries.add(ModBlocks.CRYSTAL_LAMP);
+						entries.add(ModBlocks.HERB_POT);
 						entries.add(ModItems.MOON_DEW);
 						entries.add(ModItems.MOONLIGHT_TEA);
 						entries.add(ModItems.NYX_CHARM);
@@ -45,6 +49,8 @@ public final class ModItemGroups {
 						entries.add(ModItems.WITCH_CLOAK);
 						entries.add(ModItems.WITCH_BOOTS);
 						entries.add(ModItems.ECLIPSE_CORE);
+						entries.add(ModItems.ELEMENTAL_WAND);
+						entries.add(ModItems.RECALL_LANTERN);
 					})
 					.build()
 	);

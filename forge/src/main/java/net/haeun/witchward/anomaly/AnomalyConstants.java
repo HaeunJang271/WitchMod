@@ -10,7 +10,7 @@ public final class AnomalyConstants {
 	public static final int WARNING_TICKS = 2000;
 	public static final int NIGHT_WINDOW_START = 13000;
 	public static final int NIGHT_WINDOW_END = 14000;
-	public static final int WAVE_COUNT = 2;
+	public static final int WAVE_COUNT = 3;
 	public static final int SPAWN_RADIUS_MIN = 26;
 	public static final int SPAWN_RADIUS_MAX = 34;
 	public static final int BASE_MOB_COUNT = 3;

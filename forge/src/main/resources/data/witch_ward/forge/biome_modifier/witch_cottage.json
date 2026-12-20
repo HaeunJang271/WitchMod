@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:swamp"
+  ],
+  "features": "witch_ward:witch_cottage",
+  "step": "surface_structures"
+}

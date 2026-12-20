@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "witch_ward:block/herb_pot"
+    },
+    "stage=1": {
+      "model": "witch_ward:block/herb_pot_growing"
+    },
+    "stage=2": {
+      "model": "witch_ward:block/herb_pot_mature"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "H",
+    "F"
+  ],
+  "key": {
+    "H": { "item": "witch_ward:night_herb" },
+    "F": { "item": "minecraft:flower_pot" }
+  },
+  "result": { "item": "witch_ward:herb_pot", "count": 1 }
+}

@@ -39,7 +39,10 @@ public final class WitchWardCommands {
 				.then(CommandManager.literal("moon")
 						.executes(context -> moonStatus(context.getSource()))
 						.then(CommandManager.literal("full").executes(context -> setMoon(context.getSource(), MoonPhaseRules.FULL_MOON)))
-						.then(CommandManager.literal("new").executes(context -> setMoon(context.getSource(), MoonPhaseRules.NEW_MOON)))));
+						.then(CommandManager.literal("new").executes(context -> setMoon(context.getSource(), MoonPhaseRules.NEW_MOON))))
+				.then(CommandManager.literal("spawn_altar").executes(context -> StructureCommands.spawnAltar(context.getSource())))
+				.then(CommandManager.literal("spawn_cottage").executes(context -> StructureCommands.spawnCottage(context.getSource())))
+				.then(MobSummonCommands.branch()));
 	}
 
 	private static int start(ServerCommandSource source) {

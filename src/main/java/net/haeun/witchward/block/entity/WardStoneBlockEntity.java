@@ -266,7 +266,7 @@ public class WardStoneBlockEntity extends BlockEntity {
 		}
 	}
 
-	private boolean applyCharge(PlayerEntity player, ItemStack stack, int nextEnergy) {
+	boolean applyCharge(PlayerEntity player, ItemStack stack, int nextEnergy) {
 		if (!player.getAbilities().creativeMode) {
 			stack.decrement(1);
 		}

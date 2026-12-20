@@ -2,6 +2,7 @@ package net.haeun.witchward.block;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.haeun.witchward.block.entity.DriedHerbCharge;
 import net.haeun.witchward.block.entity.WardStoneBlockEntity;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModItems;
@@ -76,6 +77,12 @@ public class WardStoneBlock extends BaseEntityBlock {
 				return InteractionResult.SUCCESS;
 			}
 			return wardStone.tryHerbCharge(player, hand) ? InteractionResult.CONSUME : InteractionResult.PASS;
+		}
+		if (stack.is(ModItems.DRIED_NIGHT_HERB)) {
+			if (world.isClientSide) {
+				return InteractionResult.SUCCESS;
+			}
+			return DriedHerbCharge.tryCharge(wardStone, player, hand) ? InteractionResult.CONSUME : InteractionResult.PASS;
 		}
 		if (stack.is(ModItems.WARD_OIL)) {
 			if (world.isClientSide) {

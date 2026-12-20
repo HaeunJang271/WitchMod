@@ -1,13 +1,19 @@
 package net.haeun.witchward.client;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.client.model.AshenWraithModel;
 import net.haeun.witchward.client.model.BroomEntityModel;
+import net.haeun.witchward.client.model.EclipseGuardianModel;
 import net.haeun.witchward.client.model.FamiliarCatModel;
 import net.haeun.witchward.client.model.FamiliarOwlModel;
+import net.haeun.witchward.client.model.ThornGolemModel;
 import net.haeun.witchward.client.model.WitchHatModel;
 import net.haeun.witchward.client.render.AltarBlockEntityRenderer;
+import net.haeun.witchward.client.render.AshenWraithRenderer;
 import net.haeun.witchward.client.render.BroomEntityRenderer;
+import net.haeun.witchward.client.render.EclipseGuardianRenderer;
 import net.haeun.witchward.client.render.FamiliarEntityRenderer;
+import net.haeun.witchward.client.render.ThornGolemRenderer;
 import net.haeun.witchward.client.render.WitchArmorRenderer;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModBlocks;
@@ -43,10 +49,17 @@ public final class WitchWardClient {
 			ItemBlockRenderTypes.setRenderLayer(ModBlocks.ALTAR, RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(ModBlocks.READING_TABLE, RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(ModBlocks.CHALK_CIRCLE, RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(ModBlocks.HERB_DRYING_RACK, RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(ModBlocks.CRYSTAL_LAMP, RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(ModBlocks.HERB_POT, RenderType.cutout());
 			BlockEntityRenderers.register(ModBlockEntities.ALTAR, AltarBlockEntityRenderer::new);
 			EntityRenderers.register(ModEntities.BROOM, BroomEntityRenderer::new);
 			EntityRenderers.register(ModEntities.PURIFYING_POTION, ThrownItemRenderer::new);
+			EntityRenderers.register(ModEntities.WAND_FIREBALL, context -> new ThrownItemRenderer<>(context, 0.75F, true));
 			EntityRenderers.register(ModEntities.FAMILIAR, FamiliarEntityRenderer::new);
+			EntityRenderers.register(ModEntities.ECLIPSE_GUARDIAN, EclipseGuardianRenderer::new);
+			EntityRenderers.register(ModEntities.ASHEN_WRAITH, AshenWraithRenderer::new);
+			EntityRenderers.register(ModEntities.THORN_GOLEM, ThornGolemRenderer::new);
 			WitchArmorRenderer.register();
 			DivinationClientNetworking.register();
 			GrimoireClientNetworking.register();
@@ -65,6 +78,9 @@ public final class WitchWardClient {
 		event.registerLayerDefinition(FamiliarCatModel.LAYER, FamiliarCatModel::getTexturedModelData);
 		event.registerLayerDefinition(FamiliarOwlModel.LAYER, FamiliarOwlModel::getTexturedModelData);
 		event.registerLayerDefinition(WitchHatModel.LAYER, WitchHatModel::getTexturedModelData);
+		event.registerLayerDefinition(EclipseGuardianModel.LAYER_LOCATION, EclipseGuardianModel::createBodyLayer);
+		event.registerLayerDefinition(AshenWraithModel.LAYER_LOCATION, AshenWraithModel::createBodyLayer);
+		event.registerLayerDefinition(ThornGolemModel.LAYER_LOCATION, ThornGolemModel::createBodyLayer);
 	}
 
 	/**

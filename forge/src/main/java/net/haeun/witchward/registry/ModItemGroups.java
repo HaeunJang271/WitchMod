@@ -38,6 +38,10 @@ public final class ModItemGroups {
 						entries.accept(ModItems.TAROT_DECK);
 						entries.accept(ModItems.WITCH_BROOM);
 						entries.accept(ModItems.NIGHT_HERB);
+						entries.accept(ModItems.DRIED_NIGHT_HERB);
+						entries.accept(ModBlocks.HERB_DRYING_RACK);
+						entries.accept(ModBlocks.CRYSTAL_LAMP);
+						entries.accept(ModBlocks.HERB_POT);
 						entries.accept(ModItems.MOON_DEW);
 						entries.accept(ModItems.MOONLIGHT_TEA);
 						entries.accept(ModItems.NYX_CHARM);
@@ -53,6 +57,8 @@ public final class ModItemGroups {
 						entries.accept(ModItems.WITCH_CLOAK);
 						entries.accept(ModItems.WITCH_BOOTS);
 						entries.accept(ModItems.ECLIPSE_CORE);
+						entries.accept(ModItems.ELEMENTAL_WAND);
+						entries.accept(ModItems.RECALL_LANTERN);
 					})
 					.build();
 			helper.register(WitchWardMod.id("main"), MAIN);

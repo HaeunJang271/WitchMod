@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "min": 2, "max": 4 },
+      "entries": [
+        { "type": "minecraft:item", "name": "witch_ward:fire_shard", "weight": 8 },
+        { "type": "minecraft:item", "name": "witch_ward:water_shard", "weight": 8 },
+        { "type": "minecraft:item", "name": "witch_ward:air_shard", "weight": 8 },
+        { "type": "minecraft:item", "name": "witch_ward:earth_shard", "weight": 8 },
+        { "type": "minecraft:item", "name": "witch_ward:night_herb", "weight": 10, "functions": [{ "function": "minecraft:set_count", "count": { "min": 1, "max": 3 } }] },
+        { "type": "minecraft:item", "name": "witch_ward:moon_dew", "weight": 8, "functions": [{ "function": "minecraft:set_count", "count": { "min": 1, "max": 2 } }] },
+        { "type": "minecraft:item", "name": "witch_ward:ritual_chalk", "weight": 6 }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "witch_ward:rune_stone", "weight": 1 },
+        { "type": "minecraft:item", "name": "witch_ward:tarot_deck", "weight": 1 },
+        { "type": "minecraft:empty", "weight": 10 }
+      ]
+    }
+  ]
+}

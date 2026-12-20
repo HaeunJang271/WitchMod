@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "witch_ward:fire_shard",
+    "witch_ward:water_shard",
+    "witch_ward:air_shard",
+    "witch_ward:earth_shard"
+  ]
+}

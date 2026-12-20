@@ -14,6 +14,7 @@ import net.haeun.witchward.event.WardEvents;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModBlocks;
 import net.haeun.witchward.registry.ModEntities;
+import net.haeun.witchward.registry.ModFeatures;
 import net.haeun.witchward.registry.ModItemGroups;
 import net.haeun.witchward.registry.ModItems;
 import net.haeun.witchward.ritual.AltarRitualRegistry;
@@ -49,6 +50,7 @@ public final class WitchWardMod implements ModInitializer {
 		ModBlocks.register();
 		ModEntities.register();
 		ModBlockEntities.register();
+		ModFeatures.register();
 		ModItemGroups.register();
 		AltarRitualRegistry.registerDefaults();
 		new WardEvents(WardStoneTracker.getInstance()).register();

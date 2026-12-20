@@ -3,6 +3,7 @@ package net.haeun.witchward.anomaly;
 import java.util.List;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.entity.MidBossRules;
 import net.haeun.witchward.ward.WardStoneTracker;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -79,10 +80,26 @@ public final class AnomalySpawner {
 			result.add(mob.getUUID(), spawnPos);
 			WitchWardMod.LOGGER.info("Spawned anomaly mob {} at {}", mob.getType(), spawnPos);
 		}
+		spawnMidBoss(world, anchors.get(0), random, result, wave);
 		if (wave >= AnomalyConstants.WAVE_COUNT) {
 			spawnBoss(world, anchors.get(0), random, result);
 		}
 		return result;
+	}
+
+	private void spawnMidBoss(ServerLevel world, BlockPos anchor, RandomSource random, AnomalySpawnResult result, int wave) {
+		if (wave != MidBossRules.WRAITH_WAVE && wave != MidBossRules.GOLEM_WAVE) {
+			return;
+		}
+		BlockPos spawnPos = findSpawnPos(world, anchor, random);
+		if (spawnPos == null) {
+			WitchWardMod.LOGGER.warn("Could not find anomaly mid boss spawn position around {}", anchor);
+			return;
+		}
+		Mob boss = AnomalyMidBosses.spawn(world, spawnPos, wave);
+		if (boss != null) {
+			result.add(boss.getUUID(), spawnPos);
+		}
 	}
 
 	private void spawnBoss(ServerLevel world, BlockPos anchor, RandomSource random, AnomalySpawnResult result) {

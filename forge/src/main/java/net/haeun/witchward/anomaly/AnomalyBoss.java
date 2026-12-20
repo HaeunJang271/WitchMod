@@ -1,42 +1,40 @@
 package net.haeun.witchward.anomaly;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.entity.EclipseGuardianEntity;
+import net.haeun.witchward.entity.EclipseGuardianRules;
+import net.haeun.witchward.registry.ModEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.WitherSkeleton;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 /**
  * 마지막 웨이브에 나오는 밤의 균열 수호자를 만듭니다.
  */
 public final class AnomalyBoss {
 	public static final String BOSS_TAG = "witch_ward_rift_guardian";
-	public static final double MAX_HEALTH = 80.0D;
+	public static final double MAX_HEALTH = EclipseGuardianRules.MAX_HEALTH;
 
 	private AnomalyBoss() {
 	}
 
 	/**
-	 * 지정 위치에 네임드 보스를 소환합니다.
+	 * 지정 위치에 전용 균열 수호자를 소환합니다.
 	 *
 	 * @param world 서버 월드
 	 * @param pos 소환 위치
 	 * @return 소환된 보스, 실패하면 null
 	 */
-	public static WitherSkeleton spawn(ServerLevel world, BlockPos pos) {
+	public static EclipseGuardianEntity spawn(ServerLevel world, BlockPos pos) {
 		if (world == null || pos == null) {
 			WitchWardMod.LOGGER.warn("Skipped rift guardian spawn because world or pos was null");
 			return null;
 		}
-		WitherSkeleton boss = EntityType.WITHER_SKELETON.create(world);
+		EclipseGuardianEntity boss = ModEntities.ECLIPSE_GUARDIAN.create(world);
 		if (boss == null) {
 			WitchWardMod.LOGGER.warn("Failed to create rift guardian");
 			return null;
@@ -46,7 +44,7 @@ public final class AnomalyBoss {
 		boss.setPersistenceRequired();
 		AnomalyMobTags.mark(boss);
 		boss.addTag(BOSS_TAG);
-		equip(boss);
+		applyStats(boss);
 		boss.setCustomName(Component.translatable("entity.witch_ward.rift_guardian").withStyle(ChatFormatting.DARK_PURPLE));
 		boss.setCustomNameVisible(true);
 		boss.setGlowingTag(true);
@@ -59,35 +57,32 @@ public final class AnomalyBoss {
 	 * 보스인지 확인합니다.
 	 *
 	 * @param entity 대상
-	 * @return 보스 태그가 있으면 true
+	 * @return 보스 태그가 있거나 전용 균열 수호자이면 true
 	 */
 	public static boolean isBoss(Entity entity) {
-		return entity != null && entity.getTags().contains(BOSS_TAG);
+		return entity instanceof EclipseGuardianEntity
+				|| (entity != null && entity.getTags().contains(BOSS_TAG));
 	}
 
-	private static void equip(WitherSkeleton boss) {
+	private static void applyStats(EclipseGuardianEntity boss) {
 		var health = boss.getAttribute(Attributes.MAX_HEALTH);
 		if (health == null) {
 			WitchWardMod.LOGGER.warn("Rift guardian is missing max health");
 		} else {
-			health.setBaseValue(MAX_HEALTH);
+			health.setBaseValue(EclipseGuardianRules.MAX_HEALTH);
 			boss.setHealth(boss.getMaxHealth());
-		}
-		var armor = boss.getAttribute(Attributes.ARMOR);
-		if (armor != null) {
-			armor.setBaseValue(8.0D);
 		}
 		var damage = boss.getAttribute(Attributes.ATTACK_DAMAGE);
 		if (damage != null) {
-			damage.setBaseValue(8.0D);
+			damage.setBaseValue(EclipseGuardianRules.ATTACK_DAMAGE);
 		}
-		boss.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
-		boss.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
-		boss.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
-		boss.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
-		boss.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
-		for (EquipmentSlot slot : EquipmentSlot.values()) {
-			boss.setDropChance(slot, 0.0F);
+		var knockback = boss.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+		if (knockback != null) {
+			knockback.setBaseValue(EclipseGuardianRules.KNOCKBACK_RESISTANCE);
+		}
+		var speed = boss.getAttribute(Attributes.MOVEMENT_SPEED);
+		if (speed != null) {
+			speed.setBaseValue(EclipseGuardianRules.MOVEMENT_SPEED);
 		}
 	}
 }

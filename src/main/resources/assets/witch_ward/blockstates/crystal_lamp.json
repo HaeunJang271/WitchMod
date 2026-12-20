@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "witch_ward:block/crystal_lamp" },
+    "lit=true": { "model": "witch_ward:block/crystal_lamp" }
+  }
+}

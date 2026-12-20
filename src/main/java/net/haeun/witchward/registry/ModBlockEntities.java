@@ -3,6 +3,8 @@ package net.haeun.witchward.registry;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.block.entity.AltarBlockEntity;
+import net.haeun.witchward.block.entity.HerbDryingRackBlockEntity;
+import net.haeun.witchward.block.entity.HerbPotBlockEntity;
 import net.haeun.witchward.block.entity.IncenseBurnerBlockEntity;
 import net.haeun.witchward.block.entity.WardStoneBlockEntity;
 import net.haeun.witchward.block.entity.WitchCauldronBlockEntity;
@@ -33,6 +35,16 @@ public final class ModBlockEntities {
 			Registries.BLOCK_ENTITY_TYPE,
 			WitchWardMod.id("incense_burner"),
 			FabricBlockEntityTypeBuilder.create(IncenseBurnerBlockEntity::new, ModBlocks.INCENSE_BURNER).build()
+	);
+	public static final BlockEntityType<HerbDryingRackBlockEntity> HERB_DRYING_RACK = Registry.register(
+			Registries.BLOCK_ENTITY_TYPE,
+			WitchWardMod.id("herb_drying_rack"),
+			FabricBlockEntityTypeBuilder.create(HerbDryingRackBlockEntity::new, ModBlocks.HERB_DRYING_RACK).build()
+	);
+	public static final BlockEntityType<HerbPotBlockEntity> HERB_POT = Registry.register(
+			Registries.BLOCK_ENTITY_TYPE,
+			WitchWardMod.id("herb_pot"),
+			FabricBlockEntityTypeBuilder.create(HerbPotBlockEntity::new, ModBlocks.HERB_POT).build()
 	);
 
 	private ModBlockEntities() {

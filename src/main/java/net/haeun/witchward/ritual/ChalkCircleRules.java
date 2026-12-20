@@ -10,6 +10,8 @@ public final class ChalkCircleRules {
 	public static final int WARD_RADIUS = 24;
 	public static final int MIN_PLAYERS = 1;
 	public static final int BONUS_PLAYERS = 2;
+	public static final int SYNERGY_RADIUS = 5;
+	public static final int SYNERGY_BUFF_MULTIPLIER = 2;
 	public static final int MIN_MATCHING_CANDLES = 2;
 	public static final int PARTICLE_POINTS = 16;
 	public static final int REGEN_TICKS = 1200;
@@ -65,6 +67,27 @@ public final class ChalkCircleRules {
 	 */
 	public static boolean hasCoopBonus(int playerCount) {
 		return playerCount >= BONUS_PLAYERS;
+	}
+
+	/**
+	 * 협동 시너지 버프 시간을 계산합니다.
+	 *
+	 * @param baseTicks 기본 지속 틱
+	 * @param synergy 2인 이상 시너지인지
+	 * @return 시너지면 2배, 아니면 기본값
+	 */
+	public static int buffTicks(int baseTicks, boolean synergy) {
+		return synergy ? baseTicks * SYNERGY_BUFF_MULTIPLIER : baseTicks;
+	}
+
+	/**
+	 * 협동 시너지 추가 파편 개수를 반환합니다.
+	 *
+	 * @param extra 두 개를 줄지
+	 * @return 1 또는 2
+	 */
+	public static int bonusShardCount(boolean extra) {
+		return extra ? 2 : 1;
 	}
 
 	/**

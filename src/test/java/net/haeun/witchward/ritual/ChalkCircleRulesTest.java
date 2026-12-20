@@ -18,6 +18,11 @@ class ChalkCircleRulesTest {
 		assertFalse(ChalkCircleRules.hasEnoughPlayers(0));
 		assertTrue(ChalkCircleRules.hasCoopBonus(2));
 		assertFalse(ChalkCircleRules.hasCoopBonus(1));
+		assertEquals(5, ChalkCircleRules.SYNERGY_RADIUS);
+		assertEquals(2400, ChalkCircleRules.buffTicks(ChalkCircleRules.REGEN_TICKS, true));
+		assertEquals(1200, ChalkCircleRules.buffTicks(ChalkCircleRules.REGEN_TICKS, false));
+		assertEquals(1, ChalkCircleRules.bonusShardCount(false));
+		assertEquals(2, ChalkCircleRules.bonusShardCount(true));
 		assertTrue(ChalkCircleRules.shouldRingBell(20));
 		assertFalse(ChalkCircleRules.shouldRingBell(19));
 		assertTrue(ChalkCircleRules.isComplete(200));
