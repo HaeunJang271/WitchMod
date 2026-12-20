@@ -20,6 +20,7 @@ public class EclipseGuardianRenderer extends MobEntityRenderer<EclipseGuardianEn
 	 */
 	public EclipseGuardianRenderer(EntityRendererFactory.Context context) {
 		super(context, new EclipseGuardianModel<>(context.getPart(EclipseGuardianModel.LAYER_LOCATION)), 0.7F);
+		this.addFeature(new EclipseGuardianGlowLayer(this));
 	}
 
 	/**

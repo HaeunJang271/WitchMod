@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "witch_ward:eclipse_core" },
+    { "item": "witch_ward:ember_core" },
+    { "item": "witch_ward:forest_heart" },
+    { "item": "minecraft:netherite_ingot" },
+    { "item": "minecraft:stick" }
+  ],
+  "result": { "item": "witch_ward:eclipse_scythe", "count": 1 }
+}

@@ -20,6 +20,7 @@ public class AshenWraithRenderer extends MobRenderer<AshenWraithEntity, AshenWra
 	 */
 	public AshenWraithRenderer(EntityRendererProvider.Context context) {
 		super(context, new AshenWraithModel<>(context.bakeLayer(AshenWraithModel.LAYER_LOCATION)), 0.5F);
+		this.addLayer(new AshenWraithGlowLayer(this));
 	}
 
 	/**

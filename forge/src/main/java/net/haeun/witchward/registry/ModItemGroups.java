@@ -59,6 +59,9 @@ public final class ModItemGroups {
 						entries.accept(ModItems.ECLIPSE_CORE);
 						entries.accept(ModItems.ELEMENTAL_WAND);
 						entries.accept(ModItems.RECALL_LANTERN);
+						entries.accept(ModItems.EMBER_CORE);
+						entries.accept(ModItems.FOREST_HEART);
+						entries.accept(ModItems.ECLIPSE_SCYTHE);
 					})
 					.build();
 			helper.register(WitchWardMod.id("main"), MAIN);

@@ -20,6 +20,7 @@ public class ThornGolemRenderer extends MobRenderer<ThornGolemEntity, ThornGolem
 	 */
 	public ThornGolemRenderer(EntityRendererProvider.Context context) {
 		super(context, new ThornGolemModel<>(context.bakeLayer(ThornGolemModel.LAYER_LOCATION)), 0.8F);
+		this.addLayer(new ThornGolemGlowLayer(this));
 	}
 
 	/**

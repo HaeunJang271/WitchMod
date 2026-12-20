@@ -1,9 +1,11 @@
 package net.haeun.witchward.registry;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.item.BossCoreItem;
 import net.haeun.witchward.item.BroomItem;
 import net.haeun.witchward.item.DriedNightHerbItem;
 import net.haeun.witchward.item.EclipseCoreItem;
+import net.haeun.witchward.item.EclipseScytheItem;
 import net.haeun.witchward.item.ElementalWandItem;
 import net.haeun.witchward.item.ElementShardItem;
 import net.haeun.witchward.item.ElementType;
@@ -54,6 +56,9 @@ public final class ModItems {
 	public static Item ECLIPSE_CORE;
 	public static Item ELEMENTAL_WAND;
 	public static Item RECALL_LANTERN;
+	public static Item EMBER_CORE;
+	public static Item FOREST_HEART;
+	public static Item ECLIPSE_SCYTHE;
 
 	private ModItems() {
 	}
@@ -89,6 +94,9 @@ public final class ModItems {
 			ECLIPSE_CORE = register(helper, "eclipse_core", new EclipseCoreItem(new Item.Properties().stacksTo(16)));
 			ELEMENTAL_WAND = register(helper, "elemental_wand", new ElementalWandItem(new Item.Properties().stacksTo(1)));
 			RECALL_LANTERN = register(helper, "recall_lantern", new RecallLanternItem(new Item.Properties().stacksTo(1)));
+			EMBER_CORE = register(helper, "ember_core", new BossCoreItem(new Item.Properties().stacksTo(16), "ember_core"));
+			FOREST_HEART = register(helper, "forest_heart", new BossCoreItem(new Item.Properties().stacksTo(16), "forest_heart"));
+			ECLIPSE_SCYTHE = register(helper, "eclipse_scythe", new EclipseScytheItem(new Item.Properties().stacksTo(1)));
 			ModBlocks.registerBlockItems(helper);
 			WitchWardMod.LOGGER.info("Registered Witch Ward items");
 		});

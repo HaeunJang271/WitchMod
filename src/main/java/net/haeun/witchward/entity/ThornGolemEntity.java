@@ -84,7 +84,7 @@ public class ThornGolemEntity extends HostileEntity {
 	}
 
 	/**
-	 * 사망 시 대지의 파편 1~2개를 떨어뜨립니다.
+	 * 사망 시 대지의 파편 1~2개와 숲의 심장 1개를 떨어뜨립니다.
 	 *
 	 * @param source 사망 원인
 	 * @param causedByPlayer 플레이어가 처치했는지
@@ -94,7 +94,8 @@ public class ThornGolemEntity extends HostileEntity {
 		super.dropLoot(source, causedByPlayer);
 		int count = MidBossRules.shardDropCount(this.random.nextBoolean());
 		this.dropStack(new ItemStack(ModItems.EARTH_SHARD, count));
-		WitchWardMod.LOGGER.info("Thorn golem dropped {} earth shards", count);
+		this.dropStack(new ItemStack(ModItems.FOREST_HEART));
+		WitchWardMod.LOGGER.info("Thorn golem dropped {} earth shards and a forest heart", count);
 	}
 
 	/**

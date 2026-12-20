@@ -1,7 +1,6 @@
 package net.haeun.witchward.anomaly;
 
 import java.util.Iterator;
-import java.util.Set;
 import java.util.UUID;
 
 import net.haeun.witchward.WitchWardMod;
@@ -37,11 +36,7 @@ public final class AnomalyManager {
 		this.spawner = new AnomalySpawner(tracker);
 		this.outcomes = new AnomalyOutcomes(tracker);
 		this.bossBar = new AnomalyBossBar();
-		this.data = world.getPersistentStateManager().getOrCreate(
-				AnomalySavedData::fromNbt,
-				AnomalySavedData::new,
-				AnomalyConstants.STATE_ID
-		);
+		this.data = world.getPersistentStateManager().getOrCreate(AnomalySavedData::fromNbt, AnomalySavedData::new, AnomalyConstants.STATE_ID);
 	}
 
 	/**
@@ -117,6 +112,7 @@ public final class AnomalyManager {
 		outcomes.discardAnomalyMobs(world);
 		bossBar.clear();
 		data.resetRuntime();
+		AnomalyWeather.clearStorm(world);
 		announcer.announceStopped(world);
 		return true;
 	}
@@ -178,6 +174,7 @@ public final class AnomalyManager {
 		data.setGreater(MoonPhaseHelper.isNewMoonNight(world));
 		rememberParticipants();
 		bossBar.show(world);
+		AnomalyWeather.startStorm(world);
 		announcer.announceWarning(world, data.isGreater());
 		WitchWardMod.LOGGER.info("Anomaly warning started at game time {} greater={}", world.getTime(), data.isGreater());
 	}
@@ -213,6 +210,8 @@ public final class AnomalyManager {
 		}
 		data.setPhase(AnomalyPhase.WAVE);
 		data.setCurrentWave(wave);
+		AnomalyWeather.startStorm(world);
+		AnomalyWeather.strikeVisualLightning(world, spawned.getPositions());
 		data.setWaveMobTotal(spawned.getMobIds().size());
 		data.getMobIds().clear();
 		data.getMobIds().addAll(spawned.getMobIds());
@@ -250,6 +249,7 @@ public final class AnomalyManager {
 		outcomes.applyVillageDarkness(world);
 		bossBar.clear();
 		data.resetRuntime();
+		AnomalyWeather.clearStorm(world);
 		announcer.announceFailure(world);
 		WitchWardMod.LOGGER.info("Anomaly defense failed");
 	}
@@ -260,6 +260,7 @@ public final class AnomalyManager {
 		WitchAdvancements.grantParticipants(world, data.getParticipantIds(), "anomaly_clear");
 		announcer.announceVictory(world);
 		data.resetRuntime();
+		AnomalyWeather.clearStorm(world);
 		WitchWardMod.LOGGER.info("Anomaly cleared");
 	}
 

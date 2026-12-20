@@ -85,7 +85,7 @@ public class ThornGolemEntity extends Monster {
 	}
 
 	/**
-	 * 사망 시 대지의 파편 1~2개를 떨어뜨립니다.
+	 * 사망 시 대지의 파편 1~2개와 숲의 심장 1개를 떨어뜨립니다.
 	 *
 	 * @param source 사망 원인
 	 * @param looting 약탈 레벨
@@ -96,7 +96,8 @@ public class ThornGolemEntity extends Monster {
 		super.dropCustomDeathLoot(source, looting, hitByPlayer);
 		int count = MidBossRules.shardDropCount(this.random.nextBoolean());
 		this.spawnAtLocation(new ItemStack(ModItems.EARTH_SHARD, count));
-		WitchWardMod.LOGGER.info("Thorn golem dropped {} earth shards", count);
+		this.spawnAtLocation(new ItemStack(ModItems.FOREST_HEART));
+		WitchWardMod.LOGGER.info("Thorn golem dropped {} earth shards and a forest heart", count);
 	}
 
 	/**

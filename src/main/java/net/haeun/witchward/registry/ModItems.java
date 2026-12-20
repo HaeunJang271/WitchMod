@@ -1,9 +1,11 @@
 package net.haeun.witchward.registry;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.item.BossCoreItem;
 import net.haeun.witchward.item.BroomItem;
 import net.haeun.witchward.item.DriedNightHerbItem;
 import net.haeun.witchward.item.EclipseCoreItem;
+import net.haeun.witchward.item.EclipseScytheItem;
 import net.haeun.witchward.item.ElementalWandItem;
 import net.haeun.witchward.item.ElementShardItem;
 import net.haeun.witchward.item.ElementType;
@@ -59,6 +61,9 @@ public final class ModItems {
 	public static final Item ECLIPSE_CORE = register("eclipse_core", new EclipseCoreItem(new Item.Settings().maxCount(16)));
 	public static final Item ELEMENTAL_WAND = register("elemental_wand", new ElementalWandItem(new Item.Settings().maxCount(1)));
 	public static final Item RECALL_LANTERN = register("recall_lantern", new RecallLanternItem(new Item.Settings().maxCount(1)));
+	public static final Item EMBER_CORE = register("ember_core", new BossCoreItem(new Item.Settings().maxCount(16), "ember_core"));
+	public static final Item FOREST_HEART = register("forest_heart", new BossCoreItem(new Item.Settings().maxCount(16), "forest_heart"));
+	public static final Item ECLIPSE_SCYTHE = register("eclipse_scythe", new EclipseScytheItem(new Item.Settings().maxCount(1)));
 	public static final Item WITCH_BOOTS = register(
 			"witch_boots",
 			new WitchArmorItem(ArmorItem.Type.BOOTS, new Item.Settings(), "tooltip.witch_ward.witch_boots")

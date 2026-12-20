@@ -51,6 +51,9 @@ public final class ModItemGroups {
 						entries.add(ModItems.ECLIPSE_CORE);
 						entries.add(ModItems.ELEMENTAL_WAND);
 						entries.add(ModItems.RECALL_LANTERN);
+						entries.add(ModItems.EMBER_CORE);
+						entries.add(ModItems.FOREST_HEART);
+						entries.add(ModItems.ECLIPSE_SCYTHE);
 					})
 					.build()
 	);
