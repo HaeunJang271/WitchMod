@@ -131,6 +131,19 @@ public final class AltarRitualEffects {
 	}
 
 	/**
+	 * 원소 지팡이를 강화 원소 지팡이로 바꿔 지급합니다.
+	 *
+	 * @param world 서버 월드
+	 * @param pos 제단 위치
+	 * @param player 플레이어
+	 * @return 항상 true
+	 */
+	public static boolean craftGreaterWand(ServerWorld world, BlockPos pos, ServerPlayerEntity player) {
+		player.getInventory().offerOrDrop(new ItemStack(ModItems.GREATER_ELEMENTAL_WAND));
+		return true;
+	}
+
+	/**
 	 * 달빛 정화수로 가까운 결계석을 충전하고 주변 플레이어에게 재생을 부여합니다.
 	 *
 	 * @param world 서버 월드

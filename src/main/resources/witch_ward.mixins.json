@@ -7,7 +7,9 @@
     "LivingEntityJumpAccessor",
     "MobEntityGoalAccessor",
     "CreeperEntityMixin",
-    "LivingEntityGearMixin"
+    "LivingEntityGearMixin",
+    "EnchantmentHelperMixin",
+    "ServerPlayerCritMixin"
   ],
   "injectors": {
     "defaultRequire": 1

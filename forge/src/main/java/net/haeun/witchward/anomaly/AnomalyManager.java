@@ -6,6 +6,8 @@ import java.util.UUID;
 import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.advancement.WitchAdvancements;
 import net.haeun.witchward.config.WitchWardConfig;
+import net.haeun.witchward.guide.GuideTask;
+import net.haeun.witchward.guide.GuideTracker;
 import net.haeun.witchward.moon.MoonPhaseHelper;
 import net.haeun.witchward.moon.MoonPhaseRules;
 import net.haeun.witchward.ward.WardStoneTracker;
@@ -258,6 +260,11 @@ public final class AnomalyManager {
 		bossBar.clear();
 		outcomes.rewardParticipants(world, data.getParticipantIds(), data.isGreater());
 		WitchAdvancements.grantParticipants(world, data.getParticipantIds(), "anomaly_clear");
+		for (ServerPlayer player : world.players()) {
+			if (data.getParticipantIds().contains(player.getUUID())) {
+				GuideTracker.complete(player, GuideTask.CLEAR_ANOMALY);
+			}
+		}
 		announcer.announceVictory(world);
 		data.resetRuntime();
 		AnomalyWeather.clearStorm(world);

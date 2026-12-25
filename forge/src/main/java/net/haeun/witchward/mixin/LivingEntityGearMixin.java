@@ -4,6 +4,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import net.haeun.witchward.combat.WitchDamage;
+import net.haeun.witchward.gear.EclipseSunGear;
 import net.haeun.witchward.gear.WitchGearEffects;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,9 +27,9 @@ public abstract class LivingEntityGearMixin {
 	@ModifyVariable(method = "hurt", at = @At("HEAD"), argsOnly = true)
 	private float witchward$scaleIncomingDamage(float amount, DamageSource source, float originalAmount) {
 		if ((Object) this instanceof Player player) {
-			return WitchGearEffects.scaleIncomingDamage(player, source, amount);
+			return EclipseSunGear.scaleIncomingDamage(player, source, WitchGearEffects.scaleIncomingDamage(player, source, amount));
 		}
-		return amount;
+		return WitchDamage.scaleAgainstBoss((LivingEntity) (Object) this, source, amount);
 	}
 
 	/**

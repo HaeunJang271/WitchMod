@@ -5,6 +5,8 @@ import java.util.Optional;
 import org.joml.Vector3f;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.guide.GuideTask;
+import net.haeun.witchward.guide.GuideTracker;
 import net.haeun.witchward.moon.MoonRitualBonus;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModItems;
@@ -125,6 +127,7 @@ public class AltarBlockEntity extends BlockEntity {
 		playSuccessEffects();
 		serverPlayer.sendMessage(Text.translatable(ritual.successMessageKey()), false);
 		sync();
+		GuideTracker.complete(serverPlayer, GuideTask.ALTAR_RITUAL);
 		WitchWardMod.LOGGER.info("Completed altar ritual {} at {}", ritual.id(), pos);
 		return true;
 	}

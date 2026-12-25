@@ -16,6 +16,13 @@ class MobSummonRulesTest {
 		assertTrue(MobSummonRules.isKnown("ashen_wraith"));
 		assertTrue(MobSummonRules.isKnown("thorn_golem"));
 		assertTrue(MobSummonRules.isKnown("familiar"));
+		assertTrue(MobSummonRules.isKnown("cinder_imp"));
+		assertTrue(MobSummonRules.isKnown("swamp_widow"));
+		assertTrue(MobSummonRules.isKnown("frost_revenant"));
+		assertTrue(MobSummonRules.isKnown("void_acolyte"));
+		assertTrue(MobSummonRules.isKnown("mire_matriarch"));
+		assertTrue(MobSummonRules.isKnown("boreal_monarch"));
+		assertTrue(MobSummonRules.isKnown("solar_pharaoh"));
 		assertFalse(MobSummonRules.isKnown("zombie"));
 		assertFalse(MobSummonRules.isKnown(null));
 		assertEquals(1, MobSummonRules.clampCount(0));

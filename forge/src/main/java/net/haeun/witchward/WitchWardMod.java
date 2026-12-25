@@ -7,16 +7,20 @@ import net.haeun.witchward.config.WitchWardConfigLoader;
 import net.haeun.witchward.event.AnomalyEvents;
 import net.haeun.witchward.event.GearEvents;
 import net.haeun.witchward.event.GrimoireEvents;
+import net.haeun.witchward.event.GuideEvents;
 import net.haeun.witchward.event.NightEvents;
 import net.haeun.witchward.event.RitualEvents;
+import net.haeun.witchward.event.ScytheEvents;
 import net.haeun.witchward.event.WardEvents;
 import net.haeun.witchward.network.WitchWardNetwork;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModBlocks;
+import net.haeun.witchward.registry.ModEnchantments;
 import net.haeun.witchward.registry.ModEntities;
 import net.haeun.witchward.registry.ModFeatures;
 import net.haeun.witchward.registry.ModItemGroups;
 import net.haeun.witchward.registry.ModItems;
+import net.haeun.witchward.registry.ModSpawns;
 import net.haeun.witchward.ritual.AltarRitualRegistry;
 import net.haeun.witchward.ward.WardStoneTracker;
 import net.minecraft.resources.ResourceLocation;
@@ -55,6 +59,7 @@ public final class WitchWardMod {
 		modBus.addListener(this::onRegister);
 		modBus.addListener(this::onCommonSetup);
 		modBus.addListener(ModEntities::onAttributeCreation);
+		modBus.addListener(ModSpawns::onSpawnPlacement);
 		ModFeatures.register(modBus);
 	}
 
@@ -63,6 +68,7 @@ public final class WitchWardMod {
 		ModItems.register(event);
 		ModBlockEntities.register(event);
 		ModEntities.register(event);
+		ModEnchantments.register(event);
 		ModItemGroups.register(event);
 	}
 
@@ -75,8 +81,10 @@ public final class WitchWardMod {
 			new AnomalyEvents().register();
 			new NightEvents().register();
 			new GrimoireEvents().register();
+			new GuideEvents().register();
 			new RitualEvents().register();
 			new GearEvents().register();
+			new ScytheEvents().register();
 			LOGGER.info("Witch Ward initialized");
 		});
 	}

@@ -1,11 +1,32 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    { "item": "witch_ward:eclipse_core" },
-    { "item": "witch_ward:ember_core" },
-    { "item": "witch_ward:forest_heart" },
-    { "item": "minecraft:netherite_ingot" },
-    { "item": "minecraft:stick" }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CEF",
+    "NBA",
+    " B "
   ],
-  "result": { "item": "witch_ward:eclipse_scythe", "count": 1 }
+  "key": {
+    "C": {
+      "item": "witch_ward:eclipse_core"
+    },
+    "E": {
+      "item": "witch_ward:ember_core"
+    },
+    "F": {
+      "item": "witch_ward:forest_heart"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "A": {
+      "item": "witch_ward:air_shard"
+    }
+  },
+  "result": {
+    "item": "witch_ward:eclipse_scythe",
+    "count": 1
+  }
 }

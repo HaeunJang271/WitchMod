@@ -1,26 +1,37 @@
 package net.haeun.witchward.client.screen;
 
 import net.haeun.witchward.client.GrimoireClientData;
+import net.haeun.witchward.client.GuideHudOverlay;
+import net.haeun.witchward.client.GuideHudSettings;
 import net.haeun.witchward.grimoire.GrimoireCatalog;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /**
- * 룬, 타로, 의식 레시피를 보여 주는 그리모어 화면입니다.
+ * 룬, 타로, 의식 레시피, 조합법을 보여 주는 그리모어 화면입니다.
  */
 public class GrimoireScreen extends Screen {
 	private enum Tab {
 		RUNE,
 		TAROT,
-		RITUAL
+		RITUAL,
+		RECIPE
 	}
+
+	private static final int LIST_HEIGHT = 168;
+	/** 조합법 격자가 닫기 버튼에 가리지 않는 높이입니다. */
+	private static final int RECIPE_LIST_HEIGHT = 158;
+	private static final int GUIDE_BUTTON_WIDTH = 86;
 
 	private Tab tab = Tab.RUNE;
 	private int scroll;
 	private String detailId;
 	private boolean detailTarot;
+	private GrimoireRecipePainter recipes;
 
 	/**
 	 * 그리모어 화면을 만듭니다.
@@ -35,9 +46,18 @@ public class GrimoireScreen extends Screen {
 	@Override
 	protected void init() {
 		int left = panelLeft();
-		addRenderableWidget(tabButton(left + 8, Tab.RUNE, runeTabLabel()));
-		addRenderableWidget(tabButton(left + 88, Tab.TAROT, tarotTabLabel()));
-		addRenderableWidget(tabButton(left + 176, Tab.RITUAL, Component.translatable("screen.witch_ward.grimoire.rituals")));
+		this.recipes = new GrimoireRecipePainter(this.minecraft.level);
+		addRenderableWidget(tabButton(left + 8, 74, Tab.RUNE, runeTabLabel()));
+		addRenderableWidget(tabButton(left + 85, 74, Tab.TAROT, tarotTabLabel()));
+		addRenderableWidget(tabButton(left + 162, 62, Tab.RITUAL, Component.translatable("screen.witch_ward.grimoire.rituals")));
+		addRenderableWidget(tabButton(left + 227, 65, Tab.RECIPE, Component.translatable("screen.witch_ward.grimoire.recipes")));
+		addRenderableWidget(Button.builder(guideHudLabel(), button -> {
+			GuideHudSettings.toggleVisible();
+			button.setMessage(guideHudLabel());
+		})
+				.bounds(left + panelWidth() - 8 - GUIDE_BUTTON_WIDTH, panelTop() + 4, GUIDE_BUTTON_WIDTH, 14)
+				.tooltip(Tooltip.create(Component.translatable("screen.witch_ward.grimoire.guide_hud.tooltip", GuideHudOverlay.TOGGLE_KEY.getTranslatedKeyMessage())))
+				.build());
 		addRenderableWidget(Button.builder(Component.translatable("screen.witch_ward.divination.close"), button -> onClose())
 				.bounds(this.width / 2 - 40, panelTop() + panelHeight() - 24, 80, 18)
 				.build());
@@ -60,7 +80,7 @@ public class GrimoireScreen extends Screen {
 		if (super.mouseClicked(mouseX, mouseY, button)) {
 			return true;
 		}
-		if (tab == Tab.RITUAL) {
+		if (tab == Tab.RITUAL || tab == Tab.RECIPE) {
 			return false;
 		}
 		boolean tarot = tab == Tab.TAROT;
@@ -89,8 +109,8 @@ public class GrimoireScreen extends Screen {
 		if (detailId != null) {
 			return true;
 		}
-		int max = Math.max(0, contentHeight() - 168);
-		scroll = Math.max(0, Math.min(max, scroll - (int) Math.signum(amount) * 16));
+		int max = Math.max(0, contentHeight() - listHeight());
+		scroll = Math.max(0, Math.min(max, scroll - (int) Math.signum(amount) * (tab == Tab.RECIPE ? GrimoireRecipePainter.ENTRY_HEIGHT : 16)));
 		return true;
 	}
 
@@ -115,20 +135,30 @@ public class GrimoireScreen extends Screen {
 		context.fill(left, top, left + panelWidth(), top + panelHeight(), 0xF0141020);
 		context.renderOutline(left, top, panelWidth(), panelHeight(), 0xFFC9A227);
 		context.drawCenteredString(this.font, this.title, this.width / 2, top + 6, 0xF6E7B2);
+		ItemStack hovered = ItemStack.EMPTY;
 		if (tab == Tab.RITUAL) {
-			GrimoireRitualPainter.draw(context, this.font, left + 12, gridTop(), panelWidth() - 24, 168, scroll);
+			GrimoireRitualPainter.draw(context, this.font, left + 12, gridTop(), panelWidth() - 24, listHeight(), scroll);
+		} else if (tab == Tab.RECIPE) {
+			hovered = this.recipes.draw(context, this.font, left + 12, gridTop(), panelWidth() - 24, listHeight(), scroll, mouseX, mouseY);
 		} else {
 			GrimoireCatalogPainter.drawGrid(context, this.font, tab == Tab.TAROT, gridLeft(), gridTop(), scroll);
 		}
 		super.render(context, mouseX, mouseY, delta);
+		if (!hovered.isEmpty()) {
+			context.renderTooltip(this.font, hovered, mouseX, mouseY);
+		}
 	}
 
-	private Button tabButton(int x, Tab target, Component label) {
+	private Button tabButton(int x, int width, Tab target, Component label) {
 		return Button.builder(label, button -> {
 			tab = target;
 			scroll = 0;
 			detailId = null;
-		}).bounds(x, panelTop() + 20, target == Tab.RITUAL ? 84 : 76, 18).build();
+		}).bounds(x, panelTop() + 20, width, 18).build();
+	}
+
+	private static Component guideHudLabel() {
+		return Component.translatable("screen.witch_ward.grimoire.guide_hud." + (GuideHudSettings.mode().isVisible() ? "on" : "off"));
 	}
 
 	private Component runeTabLabel() {
@@ -143,11 +173,18 @@ public class GrimoireScreen extends Screen {
 		if (tab == Tab.RITUAL) {
 			return GrimoireRitualPainter.contentHeight(this.font, panelWidth() - 24);
 		}
+		if (tab == Tab.RECIPE) {
+			return this.recipes.contentHeight();
+		}
 		return GrimoireCatalogPainter.contentHeight(tab == Tab.TAROT);
 	}
 
+	private int listHeight() {
+		return tab == Tab.RECIPE ? RECIPE_LIST_HEIGHT : LIST_HEIGHT;
+	}
+
 	private int panelWidth() {
-		return 280;
+		return 300;
 	}
 
 	private int panelHeight() {

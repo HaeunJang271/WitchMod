@@ -6,6 +6,8 @@ import net.haeun.witchward.WitchWardMod;
 import net.haeun.witchward.advancement.WitchAdvancements;
 import net.haeun.witchward.config.WitchWardConfig;
 import net.haeun.witchward.gear.WitchGearEffects;
+import net.haeun.witchward.guide.GuideTask;
+import net.haeun.witchward.guide.GuideTracker;
 import net.haeun.witchward.registry.ModBlockEntities;
 import net.haeun.witchward.registry.ModItems;
 import net.haeun.witchward.ward.WardBoundaryDisplay;
@@ -276,8 +278,11 @@ public class WardStoneBlockEntity extends BlockEntity {
 		if (world instanceof ServerWorld serverWorld) {
 			WitchVfx.playWardCharge(serverWorld, pos, energy);
 		}
-		if (energy >= WardConstants.MAX_ENERGY && player instanceof net.minecraft.server.network.ServerPlayerEntity serverPlayer) {
-			WitchAdvancements.grant(serverPlayer, "ward_full");
+		if (player instanceof net.minecraft.server.network.ServerPlayerEntity serverPlayer) {
+			GuideTracker.complete(serverPlayer, GuideTask.CHARGE_WARD);
+			if (energy >= WardConstants.MAX_ENERGY) {
+				WitchAdvancements.grant(serverPlayer, "ward_full");
+			}
 		}
 		WitchWardMod.LOGGER.debug("Charged ward stone at {} to {}", pos, energy);
 		return true;

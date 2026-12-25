@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GFG",
+    "LEL",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "F": {
+      "item": "witch_ward:fire_shard"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "E": {
+      "item": "witch_ward:eclipse_shard"
+    }
+  },
+  "result": {
+    "item": "witch_ward:sun_scarab",
+    "count": 1
+  }
+}

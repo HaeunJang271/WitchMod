@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.entity.BiomeBossKind;
 import net.haeun.witchward.registry.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -84,7 +85,25 @@ public final class AltarRitualRegistry {
 				"message.witch_ward.ritual.anomaly_calm",
 				AltarRitualEffects::calmAnomaly
 		));
+		register(new SimpleAltarRitual(
+				"greater_elemental_wand",
+				List.of(ModItems.ELEMENTAL_WAND, ModItems.FIRE_SHARD, ModItems.WATER_SHARD, Items.DIAMOND),
+				"message.witch_ward.ritual.greater_elemental_wand",
+				AltarRitualEffects::craftGreaterWand
+		));
+		registerSummon(BiomeBossKind.MIRE, ModItems.MIRE_TOTEM);
+		registerSummon(BiomeBossKind.BOREAL, ModItems.FROST_CROWN);
+		registerSummon(BiomeBossKind.SOLAR, ModItems.SUN_SCARAB);
 		WitchWardMod.LOGGER.info("Registered {} altar rituals", RITUALS.size());
+	}
+
+	private static void registerSummon(BiomeBossKind kind, Item offering) {
+		register(new SimpleAltarRitual(
+				kind.ritualId(),
+				List.of(offering),
+				"message.witch_ward.ritual." + kind.ritualId(),
+				(world, pos, player) -> BossSummoning.trySummon(world, pos, player, kind)
+		));
 	}
 
 	/**

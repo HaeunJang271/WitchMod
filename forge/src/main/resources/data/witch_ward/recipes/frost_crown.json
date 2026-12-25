@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IAI",
+    "DED",
+    "BBB"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:packed_ice"
+    },
+    "A": {
+      "item": "witch_ward:air_shard"
+    },
+    "D": {
+      "item": "witch_ward:moon_dew"
+    },
+    "E": {
+      "item": "witch_ward:eclipse_shard"
+    },
+    "B": {
+      "item": "minecraft:snow_block"
+    }
+  },
+  "result": {
+    "item": "witch_ward:frost_crown",
+    "count": 1
+  }
+}

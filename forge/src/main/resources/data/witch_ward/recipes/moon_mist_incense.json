@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "witch_ward:moon_dew"
+    },
+    {
+      "item": "witch_ward:air_shard"
+    },
+    {
+      "item": "witch_ward:air_shard"
+    },
+    {
+      "item": "witch_ward:water_shard"
+    },
+    {
+      "item": "witch_ward:water_shard"
+    }
+  ],
+  "result": {
+    "item": "witch_ward:moon_mist_incense",
+    "count": 1
+  }
+}

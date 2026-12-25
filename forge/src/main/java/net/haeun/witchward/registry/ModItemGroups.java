@@ -58,10 +58,27 @@ public final class ModItemGroups {
 						entries.accept(ModItems.WITCH_BOOTS);
 						entries.accept(ModItems.ECLIPSE_CORE);
 						entries.accept(ModItems.ELEMENTAL_WAND);
+						entries.accept(ModItems.GREATER_ELEMENTAL_WAND);
 						entries.accept(ModItems.RECALL_LANTERN);
 						entries.accept(ModItems.EMBER_CORE);
 						entries.accept(ModItems.FOREST_HEART);
 						entries.accept(ModItems.ECLIPSE_SCYTHE);
+						entries.accept(ModItems.ECLIPSE_SHARD);
+						entries.accept(ModItems.MIRE_TOTEM);
+						entries.accept(ModItems.FROST_CROWN);
+						entries.accept(ModItems.SUN_SCARAB);
+						entries.accept(ModItems.MIRE_FANG);
+						entries.accept(ModItems.GLACIAL_SIGIL);
+						entries.accept(ModItems.SOLAR_RELIC);
+						entries.accept(ModItems.VENOM_GRIMOIRE_BLADE);
+						entries.accept(ModItems.BOREAL_STAFF);
+						entries.accept(ModItems.ECLIPSE_SUN_CROWN);
+						entries.accept(ModItems.ECLIPSE_SUN_ARMOR);
+						entries.accept(ModItems.ASTRAL_SCYTHE);
+						entries.accept(ModItems.CINDER_IMP_SPAWN_EGG);
+						entries.accept(ModItems.SWAMP_WIDOW_SPAWN_EGG);
+						entries.accept(ModItems.FROST_REVENANT_SPAWN_EGG);
+						entries.accept(ModItems.VOID_ACOLYTE_SPAWN_EGG);
 					})
 					.build();
 			helper.register(WitchWardMod.id("main"), MAIN);

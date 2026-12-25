@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.guide.GuideTask;
+import net.haeun.witchward.guide.GuideTracker;
 import net.haeun.witchward.vfx.WitchVfx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -136,6 +138,7 @@ public final class CoopRitualManager {
 		}
 		WitchVfx.playRitualComplete(world, center);
 		broadcastNear(world, center, "message.witch_ward.coop.complete");
+		players.forEach(player -> GuideTracker.complete(player, GuideTask.CIRCLE_RITUAL));
 		WitchWardMod.LOGGER.info("Completed coop ritual at {}", center);
 	}
 

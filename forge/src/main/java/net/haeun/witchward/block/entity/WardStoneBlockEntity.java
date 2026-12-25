@@ -1,5 +1,7 @@
 package net.haeun.witchward.block.entity;
 
+import net.haeun.witchward.guide.GuideTask;
+import net.haeun.witchward.guide.GuideTracker;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.joml.Vector3f;
 
@@ -277,8 +279,11 @@ public class WardStoneBlockEntity extends BlockEntity {
 		if (level instanceof ServerLevel serverWorld) {
 			WitchVfx.playWardCharge(serverWorld, worldPosition, energy);
 		}
-		if (energy >= WardConstants.MAX_ENERGY && player instanceof ServerPlayer serverPlayer) {
-			WitchAdvancements.grant(serverPlayer, "ward_full");
+		if (player instanceof ServerPlayer serverPlayer) {
+			GuideTracker.complete(serverPlayer, GuideTask.CHARGE_WARD);
+			if (energy >= WardConstants.MAX_ENERGY) {
+				WitchAdvancements.grant(serverPlayer, "ward_full");
+			}
 		}
 		WitchWardMod.LOGGER.debug("Charged ward stone at {} to {}", worldPosition, energy);
 		return true;

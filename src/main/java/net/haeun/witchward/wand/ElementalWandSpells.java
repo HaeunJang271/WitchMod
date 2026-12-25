@@ -27,28 +27,29 @@ public final class ElementalWandSpells {
 	 * @param player 시전자
 	 * @param element 원소
 	 * @param fullMoonNight 보름달 밤이면 true
+	 * @param tier 지팡이 등급
 	 * @return 시전에 성공하면 true
 	 */
-	public static boolean cast(ServerWorld world, PlayerEntity player, ElementType element, boolean fullMoonNight) {
+	public static boolean cast(ServerWorld world, PlayerEntity player, ElementType element, boolean fullMoonNight, WandTier tier) {
 		if (world == null || player == null) {
 			WitchWardMod.LOGGER.warn("Skipped wand cast because world or player was null");
 			return false;
 		}
 		ElementType safe = element == null ? ElementType.FIRE : element;
 		return switch (safe) {
-			case FIRE -> castFire(world, player, fullMoonNight);
-			case WATER -> castWater(world, player, fullMoonNight);
+			case FIRE -> castFire(world, player, fullMoonNight, tier);
+			case WATER -> castWater(world, player, fullMoonNight, tier);
 			case AIR -> castAir(world, player, fullMoonNight);
-			case EARTH -> castEarth(world, player, fullMoonNight);
+			case EARTH -> castEarth(world, player, fullMoonNight, tier);
 		};
 	}
 
-	private static boolean castFire(ServerWorld world, PlayerEntity player, boolean fullMoonNight) {
+	private static boolean castFire(ServerWorld world, PlayerEntity player, boolean fullMoonNight, WandTier tier) {
 		Vec3d look = player.getRotationVec(1.0F).normalize();
 		WandFireballEntity fireball = new WandFireballEntity(world, player);
 		fireball.setPosition(player.getEyePos().add(look.multiply(0.45D)));
 		fireball.configure(
-				ElementalWandRules.scale(ElementalWandRules.FIRE_DAMAGE, fullMoonNight),
+				ElementalWandRules.damage(ElementalWandRules.FIRE_DAMAGE, fullMoonNight, tier),
 				ElementalWandRules.scaleSeconds(ElementalWandRules.FIRE_SECONDS, fullMoonNight)
 		);
 		fireball.setVelocity(look.multiply(ElementalWandRules.FIRE_SPEED));
@@ -62,7 +63,7 @@ public final class ElementalWandSpells {
 		return true;
 	}
 
-	private static boolean castWater(ServerWorld world, PlayerEntity player, boolean fullMoonNight) {
+	private static boolean castWater(ServerWorld world, PlayerEntity player, boolean fullMoonNight, WandTier tier) {
 		player.extinguish();
 		Vec3d look = player.getRotationVec(1.0F);
 		Box box = player.getBoundingBox().expand(ElementalWandRules.WATER_RANGE);
@@ -76,6 +77,10 @@ public final class ElementalWandSpells {
 			)) {
 				continue;
 			}
+			hostile.damage(
+					player.getDamageSources().indirectMagic(player, player),
+					ElementalWandRules.damage(ElementalWandRules.WATER_DAMAGE, fullMoonNight, tier)
+			);
 			hostile.takeKnockback(1.8D, player.getX() - hostile.getX(), player.getZ() - hostile.getZ());
 			hostile.addStatusEffect(new StatusEffectInstance(
 					StatusEffects.SLOWNESS, slowTicks, ElementalWandRules.WATER_SLOW_AMPLIFIER, false, true, true
@@ -89,7 +94,7 @@ public final class ElementalWandSpells {
 
 	private static boolean castAir(ServerWorld world, PlayerEntity player, boolean fullMoonNight) {
 		Vec3d look = player.getRotationVec(1.0F).normalize();
-		player.addVelocity(look.x * 1.35D, Math.max(0.42D, look.y * 0.9D + 0.38D), look.z * 1.35D);
+		player.addVelocity(look.x * ElementalWandRules.AIR_DASH, Math.max(0.42D, look.y * 0.9D + 0.38D), look.z * ElementalWandRules.AIR_DASH);
 		player.velocityModified = true;
 		player.fallDistance = 0.0F;
 		player.addStatusEffect(new StatusEffectInstance(
@@ -105,7 +110,7 @@ public final class ElementalWandSpells {
 		return true;
 	}
 
-	private static boolean castEarth(ServerWorld world, PlayerEntity player, boolean fullMoonNight) {
+	private static boolean castEarth(ServerWorld world, PlayerEntity player, boolean fullMoonNight, WandTier tier) {
 		LivingEntity target = nearestHostileInFront(world, player);
 		if (target == null) {
 			WitchWardMod.LOGGER.info("Earth wand spell found no hostile target");
@@ -118,7 +123,7 @@ public final class ElementalWandSpells {
 		target.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, ticks, 0, false, true, true));
 		target.damage(
 				player.getDamageSources().indirectMagic(player, player),
-				ElementalWandRules.scale(ElementalWandRules.EARTH_DAMAGE, fullMoonNight)
+				ElementalWandRules.damage(ElementalWandRules.EARTH_DAMAGE, fullMoonNight, tier)
 		);
 		WitchVfxWand.playCast(world, player, ElementType.EARTH, target.getPos());
 		WitchWardMod.LOGGER.info("Player {} bound {} with earth wand spell", player.getName().getString(), target.getName().getString());
@@ -144,7 +149,7 @@ public final class ElementalWandSpells {
 		return nearest;
 	}
 
-	private static boolean isHostile(LivingEntity entity) {
+	static boolean isHostile(LivingEntity entity) {
 		return entity instanceof Monster && entity.isAlive();
 	}
 }

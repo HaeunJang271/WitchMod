@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G G",
+    "GRG",
+    "NEN"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "witch_ward:solar_relic"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "E": {
+      "item": "witch_ward:eclipse_shard"
+    }
+  },
+  "result": {
+    "item": "witch_ward:eclipse_sun_armor",
+    "count": 1
+  }
+}

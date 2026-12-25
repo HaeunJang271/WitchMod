@@ -3,7 +3,9 @@ package net.haeun.witchward.anomaly;
 import java.util.List;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.entity.EliteMobRules;
 import net.haeun.witchward.entity.MidBossRules;
+import net.haeun.witchward.registry.ModEntities;
 import net.haeun.witchward.ward.WardStoneTracker;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -80,11 +82,26 @@ public final class AnomalySpawner {
 			result.add(mob.getUUID(), spawnPos);
 			WitchWardMod.LOGGER.info("Spawned anomaly mob {} at {}", mob.getType(), spawnPos);
 		}
+		spawnAcolytes(world, anchors.get(0), random, result, EliteMobRules.acolyteCount(wave, greater), greater);
 		spawnMidBoss(world, anchors.get(0), random, result, wave);
 		if (wave >= AnomalyConstants.WAVE_COUNT) {
 			spawnBoss(world, anchors.get(0), random, result);
 		}
 		return result;
+	}
+
+	private void spawnAcolytes(ServerLevel world, BlockPos anchor, RandomSource random, AnomalySpawnResult result, int count, boolean greater) {
+		for (int i = 0; i < count; i++) {
+			BlockPos spawnPos = findSpawnPos(world, anchor, random);
+			Mob acolyte = spawnPos == null ? null : createMob(world, ModEntities.VOID_ACOLYTE, spawnPos, greater);
+			if (acolyte == null) {
+				WitchWardMod.LOGGER.warn("Could not add a void acolyte around {}", anchor);
+				continue;
+			}
+			acolyte.setCustomName(Component.translatable("entity.witch_ward.void_acolyte").withStyle(ChatFormatting.LIGHT_PURPLE));
+			world.addFreshEntity(acolyte);
+			result.add(acolyte.getUUID(), spawnPos);
+		}
 	}
 
 	private void spawnMidBoss(ServerLevel world, BlockPos anchor, RandomSource random, AnomalySpawnResult result, int wave) {

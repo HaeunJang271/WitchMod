@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#witch_ward:frost_lands",
+  "spawners": {
+    "type": "witch_ward:frost_revenant",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

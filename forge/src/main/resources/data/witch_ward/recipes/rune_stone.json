@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "WSE",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "W": {
+      "item": "witch_ward:air_shard"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    },
+    "E": {
+      "item": "witch_ward:earth_shard"
+    }
+  },
+  "result": {
+    "item": "witch_ward:rune_stone",
+    "count": 1
+  }
+}

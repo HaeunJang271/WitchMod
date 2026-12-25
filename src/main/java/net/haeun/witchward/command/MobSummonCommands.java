@@ -113,6 +113,13 @@ public final class MobSummonCommands {
 			case MobSummonRules.ASHEN_WRAITH -> ModEntities.ASHEN_WRAITH;
 			case MobSummonRules.THORN_GOLEM -> ModEntities.THORN_GOLEM;
 			case MobSummonRules.FAMILIAR -> ModEntities.FAMILIAR;
+			case MobSummonRules.CINDER_IMP -> ModEntities.CINDER_IMP;
+			case MobSummonRules.SWAMP_WIDOW -> ModEntities.SWAMP_WIDOW;
+			case MobSummonRules.FROST_REVENANT -> ModEntities.FROST_REVENANT;
+			case MobSummonRules.VOID_ACOLYTE -> ModEntities.VOID_ACOLYTE;
+			case MobSummonRules.MIRE_MATRIARCH -> ModEntities.MIRE_MATRIARCH;
+			case MobSummonRules.BOREAL_MONARCH -> ModEntities.BOREAL_MONARCH;
+			case MobSummonRules.SOLAR_PHARAOH -> ModEntities.SOLAR_PHARAOH;
 			default -> ModEntities.ECLIPSE_GUARDIAN;
 		};
 	}

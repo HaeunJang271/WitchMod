@@ -50,10 +50,27 @@ public final class ModItemGroups {
 						entries.add(ModItems.WITCH_BOOTS);
 						entries.add(ModItems.ECLIPSE_CORE);
 						entries.add(ModItems.ELEMENTAL_WAND);
+						entries.add(ModItems.GREATER_ELEMENTAL_WAND);
 						entries.add(ModItems.RECALL_LANTERN);
 						entries.add(ModItems.EMBER_CORE);
 						entries.add(ModItems.FOREST_HEART);
 						entries.add(ModItems.ECLIPSE_SCYTHE);
+						entries.add(ModItems.ECLIPSE_SHARD);
+						entries.add(ModItems.MIRE_TOTEM);
+						entries.add(ModItems.FROST_CROWN);
+						entries.add(ModItems.SUN_SCARAB);
+						entries.add(ModItems.MIRE_FANG);
+						entries.add(ModItems.GLACIAL_SIGIL);
+						entries.add(ModItems.SOLAR_RELIC);
+						entries.add(ModItems.VENOM_GRIMOIRE_BLADE);
+						entries.add(ModItems.BOREAL_STAFF);
+						entries.add(ModItems.ECLIPSE_SUN_CROWN);
+						entries.add(ModItems.ECLIPSE_SUN_ARMOR);
+						entries.add(ModItems.ASTRAL_SCYTHE);
+						entries.add(ModItems.CINDER_IMP_SPAWN_EGG);
+						entries.add(ModItems.SWAMP_WIDOW_SPAWN_EGG);
+						entries.add(ModItems.FROST_REVENANT_SPAWN_EGG);
+						entries.add(ModItems.VOID_ACOLYTE_SPAWN_EGG);
 					})
 					.build()
 	);

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "HAD",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "H": {
+      "item": "witch_ward:night_herb"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "D": {
+      "item": "witch_ward:moon_dew"
+    }
+  },
+  "result": {
+    "item": "witch_ward:nyx_charm",
+    "count": 1
+  }
+}

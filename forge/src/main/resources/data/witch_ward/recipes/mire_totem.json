@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VWV",
+    "HEH",
+    "MMM"
+  ],
+  "key": {
+    "V": {
+      "item": "minecraft:vine"
+    },
+    "W": {
+      "item": "witch_ward:water_shard"
+    },
+    "H": {
+      "item": "witch_ward:night_herb"
+    },
+    "E": {
+      "item": "witch_ward:eclipse_shard"
+    },
+    "M": {
+      "item": "minecraft:moss_block"
+    }
+  },
+  "result": {
+    "item": "witch_ward:mire_totem",
+    "count": 1
+  }
+}

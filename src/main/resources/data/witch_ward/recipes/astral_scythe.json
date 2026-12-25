@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FGR",
+    "NCB",
+    " B "
+  ],
+  "key": {
+    "F": {
+      "item": "witch_ward:mire_fang"
+    },
+    "G": {
+      "item": "witch_ward:glacial_sigil"
+    },
+    "R": {
+      "item": "witch_ward:solar_relic"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "C": {
+      "item": "witch_ward:eclipse_core"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "witch_ward:astral_scythe",
+    "count": 1
+  }
+}

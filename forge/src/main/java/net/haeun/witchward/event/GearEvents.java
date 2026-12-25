@@ -1,6 +1,7 @@
 package net.haeun.witchward.event;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.gear.EclipseSunGear;
 import net.haeun.witchward.gear.WitchGearEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
@@ -31,6 +32,7 @@ public final class GearEvents {
 		}
 		for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) {
 			WitchGearEffects.tick(player);
+			EclipseSunGear.tick(player);
 		}
 	}
 }

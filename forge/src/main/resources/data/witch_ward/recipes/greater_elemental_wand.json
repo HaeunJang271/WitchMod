@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FDW",
+    "GSG",
+    "ADE"
+  ],
+  "key": {
+    "F": {
+      "item": "witch_ward:fire_shard"
+    },
+    "W": {
+      "item": "witch_ward:water_shard"
+    },
+    "A": {
+      "item": "witch_ward:air_shard"
+    },
+    "E": {
+      "item": "witch_ward:earth_shard"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "witch_ward:elemental_wand"
+    }
+  },
+  "result": {
+    "item": "witch_ward:greater_elemental_wand",
+    "count": 1
+  }
+}

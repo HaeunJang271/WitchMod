@@ -1,6 +1,7 @@
 package net.haeun.witchward.wand;
 
 import net.haeun.witchward.WitchWardMod;
+import net.haeun.witchward.ability.AbilityCooldowns;
 import net.haeun.witchward.item.ElementType;
 import net.haeun.witchward.moon.MoonPhaseHelper;
 import net.haeun.witchward.registry.ModItems;
@@ -14,7 +15,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
 /**
- * 지팡이 원소 전환, 파편 소모, 주문 시전을 처리합니다.
+ * 지팡이 원소 전환, 파편 소모, 주문과 궁극기 시전을 처리합니다.
  */
 public final class ElementalWandCaster {
 	private ElementalWandCaster() {
@@ -57,29 +58,75 @@ public final class ElementalWandCaster {
 	 * @param player 플레이어
 	 * @param stack 지팡이
 	 * @param wand 지팡이 아이템
+	 * @param tier 지팡이 등급
 	 * @return 시전에 성공하면 true
 	 */
-	public static boolean cast(ServerWorld world, PlayerEntity player, ItemStack stack, Item wand) {
+	public static boolean cast(ServerWorld world, PlayerEntity player, ItemStack stack, Item wand, WandTier tier) {
 		ElementType element = read(stack);
 		if (player.getItemCooldownManager().isCoolingDown(wand)) {
 			return false;
 		}
-		if (!player.isCreative() && !consumeShard(player, shardOf(element))) {
-			player.sendMessage(Text.translatable("message.witch_ward.wand.no_shard", nameOf(element)), true);
-			WitchWardMod.LOGGER.info("Player {} lacked {} shard for wand cast", player.getName().getString(), element.wandKey());
+		if (!payShard(player, element)) {
 			return false;
 		}
 		boolean fullMoon = MoonPhaseHelper.isFullMoonNight(world);
-		if (!ElementalWandSpells.cast(world, player, element, fullMoon)) {
+		if (!ElementalWandSpells.cast(world, player, element, fullMoon, tier)) {
 			if (!player.isCreative()) {
 				player.getInventory().offerOrDrop(new ItemStack(shardOf(element)));
 			}
 			player.sendMessage(Text.translatable("message.witch_ward.wand.no_target"), true);
 			return false;
 		}
-		player.getItemCooldownManager().set(wand, ElementalWandRules.cooldownTicks(element, fullMoon));
+		player.getItemCooldownManager().set(wand, ElementalWandRules.cooldownTicks(element, fullMoon, tier));
+		if (tier == WandTier.GREATER) {
+			WitchVfxWand.playMagicCircle(world, player, element, WitchVfxWand.CAST_CIRCLE_RADIUS, tier);
+		}
 		announce(player, element);
 		return true;
+	}
+
+	/**
+	 * 파편을 소모하고 현재 원소의 궁극기를 발동합니다. 단타와 별도의 쿨다운을 씁니다.
+	 *
+	 * @param world 서버 월드
+	 * @param player 플레이어
+	 * @param stack 지팡이
+	 * @param tier 지팡이 등급
+	 * @return 발동에 성공하면 true
+	 */
+	public static boolean castUltimate(ServerWorld world, PlayerEntity player, ItemStack stack, WandTier tier) {
+		ElementType element = read(stack);
+		int remaining = AbilityCooldowns.WAND_ULTIMATE.remaining(player.getUuid(), world.getTime());
+		if (remaining > 0) {
+			player.sendMessage(Text.translatable("message.witch_ward.wand.ultimate_cooldown", AbilityCooldowns.seconds(remaining)), true);
+			return false;
+		}
+		if (!payShard(player, element)) {
+			return false;
+		}
+		ElementalWandUltimates.cast(world, player, element, MoonPhaseHelper.isFullMoonNight(world), tier);
+		AbilityCooldowns.WAND_ULTIMATE.start(player.getUuid(), world.getTime(), tier.cooldown(ElementalWandRules.ULTIMATE_COOLDOWN));
+		player.sendMessage(ultimateName(element).copy().formatted(colorOf(element), Formatting.BOLD), true);
+		return true;
+	}
+
+	/**
+	 * 원소별 궁극기 이름을 반환합니다.
+	 *
+	 * @param element 원소
+	 * @return 궁극기 이름
+	 */
+	public static Text ultimateName(ElementType element) {
+		return Text.translatable("ultimate.witch_ward." + element.wandKey());
+	}
+
+	private static boolean payShard(PlayerEntity player, ElementType element) {
+		if (player.isCreative() || consumeShard(player, shardOf(element))) {
+			return true;
+		}
+		player.sendMessage(Text.translatable("message.witch_ward.wand.no_shard", nameOf(element)), true);
+		WitchWardMod.LOGGER.debug("Player {} lacked {} shard for wand cast", player.getName().getString(), element.wandKey());
+		return false;
 	}
 
 	private static boolean consumeShard(PlayerEntity player, Item shard) {

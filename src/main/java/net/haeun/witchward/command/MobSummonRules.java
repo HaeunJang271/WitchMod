@@ -10,9 +10,20 @@ public final class MobSummonRules {
 	public static final String ASHEN_WRAITH = "ashen_wraith";
 	public static final String THORN_GOLEM = "thorn_golem";
 	public static final String FAMILIAR = "familiar";
+	public static final String CINDER_IMP = "cinder_imp";
+	public static final String SWAMP_WIDOW = "swamp_widow";
+	public static final String FROST_REVENANT = "frost_revenant";
+	public static final String VOID_ACOLYTE = "void_acolyte";
+	public static final String MIRE_MATRIARCH = "mire_matriarch";
+	public static final String BOREAL_MONARCH = "boreal_monarch";
+	public static final String SOLAR_PHARAOH = "solar_pharaoh";
 	public static final int MIN_COUNT = 1;
 	public static final int MAX_COUNT = 10;
-	public static final List<String> MOB_IDS = List.of(ECLIPSE_GUARDIAN, ASHEN_WRAITH, THORN_GOLEM, FAMILIAR);
+	public static final List<String> MOB_IDS = List.of(
+			ECLIPSE_GUARDIAN, ASHEN_WRAITH, THORN_GOLEM, FAMILIAR,
+			CINDER_IMP, SWAMP_WIDOW, FROST_REVENANT, VOID_ACOLYTE,
+			MIRE_MATRIARCH, BOREAL_MONARCH, SOLAR_PHARAOH
+	);
 
 	private MobSummonRules() {
 	}

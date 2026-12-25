@@ -17,7 +17,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
  * Witch Ward Forge 패킷 채널입니다.
  */
 public final class WitchWardNetwork {
-	private static final String PROTOCOL = "1";
+	private static final String PROTOCOL = "2";
 	private static SimpleChannel channel;
 	private static int nextId;
 
@@ -25,7 +25,7 @@ public final class WitchWardNetwork {
 	}
 
 	/**
-	 * 점술과 그리모어 패킷을 등록합니다.
+	 * 점술, 그리모어, 가이드 패킷을 등록합니다.
 	 */
 	public static void register() {
 		channel = NetworkRegistry.newSimpleChannel(
@@ -49,6 +49,11 @@ public final class WitchWardNetwork {
 				.encoder(GrimoireOpenMessage::encode)
 				.decoder(GrimoireOpenMessage::decode)
 				.consumerMainThread(GrimoireOpenMessage::handle)
+				.add();
+		channel.messageBuilder(GuideSyncMessage.class, nextId++, NetworkDirection.PLAY_TO_CLIENT)
+				.encoder(GuideSyncMessage::encode)
+				.decoder(GuideSyncMessage::decode)
+				.consumerMainThread(GuideSyncMessage::handle)
 				.add();
 		WitchWardMod.LOGGER.info("Registered Witch Ward network channel");
 	}
@@ -180,6 +185,41 @@ public final class WitchWardNetwork {
 		 */
 		public static void handle(GrimoireOpenMessage message, Supplier<NetworkEvent.Context> context) {
 			handleClient(context, net.haeun.witchward.client.GrimoireClientNetworking::openScreen);
+		}
+	}
+
+	/**
+	 * 가이드 진행 동기화 패킷입니다.
+	 */
+	public record GuideSyncMessage(GuideSyncPayload payload) {
+		/**
+		 * 패킷을 씁니다.
+		 *
+		 * @param message 패킷
+		 * @param buf 버퍼
+		 */
+		public static void encode(GuideSyncMessage message, FriendlyByteBuf buf) {
+			message.payload.write(buf);
+		}
+
+		/**
+		 * 패킷을 읽습니다.
+		 *
+		 * @param buf 버퍼
+		 * @return 패킷
+		 */
+		public static GuideSyncMessage decode(FriendlyByteBuf buf) {
+			return new GuideSyncMessage(GuideSyncPayload.read(buf));
+		}
+
+		/**
+		 * 클라이언트 진행 상태를 갱신합니다.
+		 *
+		 * @param message 패킷
+		 * @param context 문맥
+		 */
+		public static void handle(GuideSyncMessage message, Supplier<NetworkEvent.Context> context) {
+			handleClient(context, () -> net.haeun.witchward.client.GuideClientData.replace(message.payload.progress()));
 		}
 	}
 }

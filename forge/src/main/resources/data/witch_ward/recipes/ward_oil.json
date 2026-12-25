@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "witch_ward:moon_dew"
+    },
+    {
+      "item": "witch_ward:fire_shard"
+    },
+    {
+      "item": "witch_ward:fire_shard"
+    },
+    {
+      "item": "witch_ward:earth_shard"
+    },
+    {
+      "item": "witch_ward:earth_shard"
+    }
+  ],
+  "result": {
+    "item": "witch_ward:ward_oil",
+    "count": 1
+  }
+}

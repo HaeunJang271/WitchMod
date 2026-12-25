@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "witch_ward:item/greater_elemental_wand"
+  }
+}

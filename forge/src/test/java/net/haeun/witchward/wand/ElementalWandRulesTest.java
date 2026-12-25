@@ -25,12 +25,22 @@ class ElementalWandRulesTest {
 
 	@Test
 	void cooldownsMatchRequestedTicks() {
-		assertEquals(30, ElementalWandRules.cooldownTicks(ElementType.FIRE));
-		assertEquals(40, ElementalWandRules.cooldownTicks(ElementType.WATER));
-		assertEquals(40, ElementalWandRules.cooldownTicks(ElementType.AIR));
-		assertEquals(60, ElementalWandRules.cooldownTicks(ElementType.EARTH));
-		assertEquals(24, ElementalWandRules.cooldownTicks(ElementType.FIRE, true));
-		assertEquals(48, ElementalWandRules.cooldownTicks(ElementType.EARTH, true));
+		assertEquals(20, ElementalWandRules.cooldownTicks(ElementType.FIRE));
+		assertEquals(28, ElementalWandRules.cooldownTicks(ElementType.WATER));
+		assertEquals(28, ElementalWandRules.cooldownTicks(ElementType.AIR));
+		assertEquals(40, ElementalWandRules.cooldownTicks(ElementType.EARTH));
+		assertEquals(16, ElementalWandRules.cooldownTicks(ElementType.FIRE, true));
+		assertEquals(32, ElementalWandRules.cooldownTicks(ElementType.EARTH, true));
+	}
+
+	@Test
+	void greaterWandHitsHarderAndRecoversFaster() {
+		assertEquals(14, ElementalWandRules.cooldownTicks(ElementType.FIRE, false, WandTier.GREATER));
+		assertEquals(20, ElementalWandRules.cooldownTicks(ElementType.FIRE, false, WandTier.BASIC));
+		assertEquals(14.0F, ElementalWandRules.damage(10.0F, false, WandTier.GREATER), 0.0001F);
+		assertEquals(18.2F, ElementalWandRules.damage(10.0F, true, WandTier.GREATER), 0.0001F);
+		assertEquals(160, WandTier.BASIC.cooldown(ElementalWandRules.ULTIMATE_COOLDOWN));
+		assertEquals(112, WandTier.GREATER.cooldown(ElementalWandRules.ULTIMATE_COOLDOWN));
 	}
 
 	@Test

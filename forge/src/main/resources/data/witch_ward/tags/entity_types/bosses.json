@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "witch_ward:eclipse_guardian",
+    "witch_ward:ashen_wraith",
+    "witch_ward:thorn_golem",
+    "witch_ward:mire_matriarch",
+    "witch_ward:boreal_monarch",
+    "witch_ward:solar_pharaoh",
+    "minecraft:wither",
+    "minecraft:ender_dragon",
+    "minecraft:elder_guardian",
+    "minecraft:warden"
+  ]
+}

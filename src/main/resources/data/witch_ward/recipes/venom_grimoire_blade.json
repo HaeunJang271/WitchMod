@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " F ",
+    "HNH",
+    " G "
+  ],
+  "key": {
+    "F": {
+      "item": "witch_ward:mire_fang"
+    },
+    "H": {
+      "item": "witch_ward:water_shard"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "G": {
+      "item": "witch_ward:grimoire"
+    }
+  },
+  "result": {
+    "item": "witch_ward:venom_grimoire_blade",
+    "count": 1
+  }
+}

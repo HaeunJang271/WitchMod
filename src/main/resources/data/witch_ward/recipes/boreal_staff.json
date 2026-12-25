@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " AS",
+    " DA",
+    "T  "
+  ],
+  "key": {
+    "A": {
+      "item": "witch_ward:air_shard"
+    },
+    "S": {
+      "item": "witch_ward:glacial_sigil"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "witch_ward:boreal_staff",
+    "count": 1
+  }
+}
